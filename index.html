@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dashboard formasi CPNS 2026 bidang Informatika: peta keketatan instansi, rasio pelamar resmi BKN, dan estimasi peluang per formasi.">
+<title>Dashboard Formasi CPNS 2026 Informatika</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232457e6'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Formasi CPNS 2026 <span>Informatika</span></h1>
+    <p>Snapshot formasi SSCASN 9 Des 2026 &middot; Statistik pelamar BKN 11 Des 2026</p>
+  </div>
+  <div class="basis" role="group" aria-label="Basis rasio pelamar">
+    <span class="basis-lbl">Basis rasio
+      <button class="info" id="btnFormula" aria-label="Penjelasan cara hitung" data-icon="info"></button>
+    </span>
+    <div class="seg" id="basisSeg">
+      <button data-basis="pelamar" aria-pressed="true">Basis: Total Pelamar BKN</button>
+      <button data-basis="submit" aria-pressed="false">Basis: Sudah Submit BKN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="source" id="sourceBanner" role="note"></section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>Peluang terbaik <small>sesuai filter aktif &middot; klik kartu untuk detail</small></h2>
+    </div>
+    <div class="picks" id="picks"></div>
+  </section>
+
+  <section class="block card" id="instansiBlock">
+    <div class="block-head">
+      <h2>Peta keketatan 19 instansi <small>pelamar BKN per kursi (semua jurusan) &middot; klik instansi untuk memfilter tabel</small></h2>
+      <div class="chips" id="instSort" role="group" aria-label="Urutkan instansi">
+        <button data-isort="longgar" class="on">Terlonggar</button>
+        <button data-isort="ketat">Terketat</button>
+        <button data-isort="ti">Kuota TI terbanyak</button>
+        <button data-isort="pelamar">Pelamar terbanyak</button>
+      </div>
+    </div>
+    <div class="legend-row">
+      <span><i class="dot g"></i>Longgar (sampai 1:10)</span>
+      <span><i class="dot a"></i>Sedang (1:10 s.d. 1:25)</span>
+      <span><i class="dot r"></i>Ketat (lebih dari 1:25)</span>
+    </div>
+    <div id="chInstansi"></div>
+  </section>
+
+  <section class="duo">
+    <article class="card">
+      <div class="block-head"><h2>Top 10 provinsi <small>kursi TI &middot; klik untuk filter</small></h2></div>
+      <div id="chProvinsi"></div>
+    </article>
+    <article class="card">
+      <div class="block-head"><h2>Komposisi jurusan <small>jumlah formasi per kategori</small></h2></div>
+      <div id="chJurusan"></div>
+    </article>
+  </section>
+
+  <section class="card filters">
+    <div class="row">
+      <input type="search" id="q" placeholder="Cari jabatan, instansi, lokasi, provinsi..." aria-label="Cari formasi">
+      <select id="fPend" aria-label="Pendidikan"></select>
+      <select id="fInst" aria-label="Instansi"></select>
+      <select id="fProv" aria-label="Provinsi"></select>
+    </div>
+    <div class="row">
+      <select id="fKat" aria-label="Kategori jurusan">
+        <option value="">Kategori jurusan: Semua</option>
+        <option>Khusus TI</option><option>Semi-Lintas</option><option>Lintas Umum</option>
+      </select>
+      <select id="fStatus" aria-label="Status angka">
+        <option value="">Angka: Semua</option><option>Aktual</option><option>Estimasi</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="fFav"> Hanya favorit</label>
+      <select id="sort" aria-label="Urutkan">
+        <option value="peluang">Urut: Peluang tertinggi</option>
+        <option value="rasio">Urut: Rasio terlonggar (1:X terkecil)</option>
+        <option value="kebutuhan">Urut: Kursi terbanyak</option>
+        <option value="gaji">Urut: Gaji tertinggi</option>
+        <option value="jurusan">Urut: Jurusan pesaing tersedikit</option>
+      </select>
+      <select id="pageSize" aria-label="Baris per halaman"><option>25</option><option>50</option></select>
+      <button id="btnReset">Reset filter</button>
+      <span class="spacer"></span>
+      <button id="btnCompare"><span data-icon="compare"></span> Bandingkan (<span id="cmpN">0</span>)</button>
+      <button id="btnImport">Import CSV/JSON</button>
+      <button id="btnExport">Export Backup</button>
+      <input type="file" id="fileImport" accept=".csv,.json,text/csv,application/json" hidden>
+    </div>
+  </section>
+
+  <section class="card" id="tblCard">
+    <div class="count" id="count"></div>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead><tr>
+          <th><span class="sr">Favorit</span></th><th>Jabatan / Instansi</th><th>Lokasi</th>
+          <th class="num">Kursi</th><th class="num">Jurusan</th><th class="num">Gaji maks</th>
+          <th>Pelamar aktual</th><th class="num">Rasio</th><th>Peluang</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <footer>
+    <p>Data: SSCASN BKN (formasi) dan statistik pelamar resmi BKN per instansi. Rasio per formasi adalah estimasi indikatif; verifikasi syarat resmi di portal instansi.</p>
+    <p>Favorit dan pelamar aktual tersimpan lokal di browser Anda.</p>
+  </footer>
+</main>
+
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="close" id="mClose" aria-label="Tutup" data-icon="close"></button><div id="mBody"></div></div></div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "sumber": "Badan Kepegawaian Negara (BKN) via portal berita nasional (CNBC Indonesia, Detik, Kompas TV, Liputan6)",
+    "tanggal_snapshot": "2026-12-11T12:30:00+07:00",
+    "label_tanggal": "11 Desember 2026, 12.30 WIB",
+    "batas_pendaftaran": "21 Desember 2026",
+    "nasional": {
+      "total_instansi_pusat": 23,
+      "total_pelamar": 1170816,
+      "total_submit": 539239,
+      "belum_submit": 631577
+    },
+    "catatan": "Angka pelamar dan submit merupakan statistik resmi BKN tingkat instansi (seluruh formasi/jurusan di instansi tersebut), bukan rincian per formasi jabatan."
+  },
+  "instansi": {
+    "Badan Gizi Nasional": { "pelamar": 44208, "submit": 17680 },
+    "Mahkamah Agung RI": { "pelamar": 51595, "submit": 13292 },
+    "Kementerian Imigrasi dan Pemasyarakatan": { "pelamar": 156041, "submit": 75737 },
+    "Kementerian Kehutanan": { "pelamar": 188965, "submit": 93205 },
+    "Badan Pengawasan Keuangan dan Pembangunan": { "pelamar": 51390, "submit": 26053 },
+    "Kementerian Hukum": { "pelamar": 114905, "submit": 62116 },
+    "Badan Pusat Statistik": { "pelamar": 88167, "submit": 42152 },
+    "Kejaksaan Republik Indonesia": { "pelamar": 5597, "submit": 1401 },
+    "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": { "pelamar": 25658, "submit": 8258 },
+    "Kementerian Keuangan": { "pelamar": 25610, "submit": 12391 },
+    "Kementerian Pendidikan Dasar dan Menengah": { "pelamar": 51824, "submit": 17266 },
+    "Kementerian Koperasi": { "pelamar": 40428, "submit": 21095 },
+    "Kepolisian Negara": { "pelamar": 12667, "submit": 4192 },
+    "Kementerian Pertanian": { "pelamar": 64088, "submit": 31117 },
+    "Kementerian Kelautan dan Perikanan": { "pelamar": 32731, "submit": 16144 },
+    "Kementerian Luar Negeri": { "pelamar": 4167, "submit": 1238 },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": { "pelamar": 12257, "submit": 4736 },
+    "Badan Intelijen Negara": { "pelamar": 4750, "submit": 784 },
+    "Kementerian Hak Asasi Manusia": { "pelamar": 91746, "submit": 49375 }
+  }
+}
