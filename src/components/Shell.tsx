@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import {
   Building2,
+  Calculator,
   CalendarClock,
   Columns2,
   Compass,
@@ -77,6 +78,13 @@ export function Shell({
       shortLabel: 'Jadwal',
       desc: 'Linimasa BKN & aturan SKD/SKB',
       icon: CalendarClock,
+    },
+    {
+      id: 'gaji',
+      label: 'Kalkulator Gaji',
+      shortLabel: 'Gaji',
+      desc: 'Estimasi THP CPNS 80% & PNS 100%',
+      icon: Calculator,
     },
     {
       id: 'bandingkan',
@@ -341,7 +349,7 @@ export function Shell({
         aria-label="Navigasi bawah"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md pb-safe dark:border-slate-800 dark:bg-slate-900/95 lg:hidden"
       >
-        <div className="grid grid-cols-5 px-1 pt-1.5">
+        <div className="grid grid-cols-6 px-1 pt-1.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = item.id === activeMenu;

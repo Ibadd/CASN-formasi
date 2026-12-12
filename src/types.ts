@@ -1,7 +1,7 @@
 export type BasisType = 'pelamar' | 'submit';
 export type SkbType = 'cat' | 'mix';
 export type RatioTier = 'g' | 'a' | 'r';
-export type MenuId = 'ringkasan' | 'formasi' | 'instansi' | 'jadwal' | 'bandingkan';
+export type MenuId = 'ringkasan' | 'formasi' | 'instansi' | 'jadwal' | 'gaji' | 'bandingkan';
 export type SortKey = 'peluang' | 'rasio' | 'kebutuhan' | 'gaji' | 'jurusan';
 export type InstSortKey = 'longgar' | 'ketat' | 'ti' | 'pelamar';
 

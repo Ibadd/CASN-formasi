@@ -20,6 +20,7 @@ import {
 } from './lib/model';
 import { ComparePage } from './pages/ComparePage';
 import { FormasiPage } from './pages/FormasiPage';
+import { GajiPage } from './pages/GajiPage';
 import { InstansiPage } from './pages/InstansiPage';
 import { JadwalPage } from './pages/JadwalPage';
 import { OverviewPage } from './pages/OverviewPage';
@@ -34,7 +35,7 @@ import type {
   ToastItem,
 } from './types';
 
-const VALID_MENUS: MenuId[] = ['ringkasan', 'formasi', 'instansi', 'jadwal', 'bandingkan'];
+const VALID_MENUS: MenuId[] = ['ringkasan', 'formasi', 'instansi', 'jadwal', 'gaji', 'bandingkan'];
 const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 
 function readMenuFromHash(): MenuId {
@@ -449,6 +450,9 @@ export default function App() {
                 />
               )}
               {menu === 'jadwal' && <JadwalPage />}
+              {menu === 'gaji' && (
+                <GajiPage rows={annotatedRows} instansiStats={dataset.instansiStats} />
+              )}
               {menu === 'bandingkan' && (
                 <ComparePage
                   cmpRows={cmpRows}
