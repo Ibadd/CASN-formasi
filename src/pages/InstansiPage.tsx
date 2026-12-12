@@ -27,9 +27,9 @@ const KDESC: Record<string, string> = {
 };
 
 const TIER_FILL = {
-  g: 'bg-emerald-500',
-  a: 'bg-amber-500',
-  r: 'bg-rose-500',
+  g: 'bg-emerald-500 dark:bg-emerald-400',
+  a: 'bg-amber-500 dark:bg-amber-400',
+  r: 'bg-rose-500 dark:bg-rose-400',
 };
 
 export function InstansiPage({
@@ -180,14 +180,14 @@ export function InstansiPage({
   return (
     <div className="space-y-6">
       {/* Tren Pelamar Harian */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
               <TrendingUp className="h-3.5 w-3.5" />
               Pemantauan Harian BKN
             </div>
-            <h3 className="mt-0.5 text-base font-extrabold text-slate-900 sm:text-lg">
+            <h3 className="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
               Tren Pelamar Harian
             </h3>
           </div>
@@ -201,7 +201,7 @@ export function InstansiPage({
                 id="trendTargetSelect"
                 value={trendTarget}
                 onChange={(e) => setTrendTarget(e.target.value)}
-                className="max-w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="max-w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 <option value="__nasional__">Nasional ({meta.bkn?.nasional?.total_instansi_pusat ?? 23} Instansi Pusat)</option>
                 {instansiStats.map((s) => (
@@ -212,7 +212,7 @@ export function InstansiPage({
               </select>
             </div>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700 ring-1 ring-blue-200/70">
+            <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700 ring-1 ring-blue-200/70 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-800/70">
               <CalendarDays className="h-3 w-3" />
               Snapshot Perdana
             </span>
@@ -220,26 +220,26 @@ export function InstansiPage({
         </div>
 
         {!hasTrend ? (
-          <div className="mt-3 flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 sm:flex-row sm:items-center">
+          <div className="mt-3 flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/50 sm:flex-row sm:items-center">
             <div className="min-w-0">
-              <p className="text-xs font-semibold leading-relaxed text-slate-700 sm:text-sm">
+              <p className="text-xs font-semibold leading-relaxed text-slate-700 dark:text-slate-200 sm:text-sm">
                 Snapshot perdana {firstSnapLabel} — grafik tren kenaikan harian otomatis aktif setelah pembaruan berikutnya.
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
-                Basis aktif: <strong className="text-slate-700">{BASIS_LABEL[basis]}</strong> · Batas pendaftaran:{' '}
-                <strong className="text-slate-700">{meta.bkn?.batasPendaftaran || '21 Desember 2026'}</strong>.
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                Basis aktif: <strong className="text-slate-700 dark:text-slate-200">{BASIS_LABEL[basis]}</strong> · Batas pendaftaran:{' '}
+                <strong className="text-slate-700 dark:text-slate-200">{meta.bkn?.batasPendaftaran || '21 Desember 2026'}</strong>.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
-              <div className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200/80">
-                <div className="text-[10px] font-medium text-slate-500">Pelamar Nasional</div>
-                <div className="font-mono text-sm font-extrabold text-slate-900">
+              <div className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200/80 dark:bg-slate-900 dark:ring-slate-700">
+                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400">Pelamar Nasional</div>
+                <div className="font-mono text-sm font-extrabold text-slate-900 dark:text-white">
                   {fmtN(meta.bkn?.nasional?.total_pelamar || 0)}
                 </div>
               </div>
-              <div className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200/80">
-                <div className="text-[10px] font-medium text-slate-500">Sudah Submit</div>
-                <div className="font-mono text-sm font-extrabold text-blue-700">
+              <div className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200/80 dark:bg-slate-900 dark:ring-slate-700">
+                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400">Sudah Submit</div>
+                <div className="font-mono text-sm font-extrabold text-blue-700 dark:text-blue-400">
                   {fmtN(meta.bkn?.nasional?.total_submit || 0)}
                 </div>
               </div>
@@ -248,22 +248,22 @@ export function InstansiPage({
         ) : (
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
             {/* SVG Trend Chart */}
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 lg:col-span-2">
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-800/40 lg:col-span-2">
               {trendSummary && (
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-medium text-slate-500">
+                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       {trendTarget === '__nasional__' ? 'Total Nasional' : shortInst(trendTarget)} · {BASIS_LABEL[basis]}
                     </div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xl font-extrabold text-slate-900">
+                      <span className="font-mono text-xl font-extrabold text-slate-900 dark:text-white">
                         {fmtN(trendSummary.cur)}
                       </span>
                       <span
                         className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
                           trendSummary.delta >= 0
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-rose-100 text-rose-800'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                            : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300'
                         }`}
                       >
                         {trendSummary.delta >= 0 ? '+' : ''}
@@ -272,7 +272,7 @@ export function InstansiPage({
                       </span>
                     </div>
                   </div>
-                  <div className="text-[11px] text-slate-500">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
                     {trendSeries[0].label} – {trendSeries[trendSeries.length - 1].label} ({trendSeries.length} snapshot)
                   </div>
                 </div>
@@ -315,8 +315,8 @@ export function InstansiPage({
                   >
                     <defs>
                       <linearGradient id="bknTrendFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2563eb" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#2563eb" stopOpacity="0.01" />
+                        <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.01" />
                       </linearGradient>
                     </defs>
 
@@ -329,7 +329,7 @@ export function InstansiPage({
                             y1={ty}
                             x2={W - padR}
                             y2={ty}
-                            stroke="#e2e8f0"
+                            className="stroke-slate-200 dark:stroke-slate-700"
                             strokeDasharray="3 3"
                           />
                           <text
@@ -349,16 +349,16 @@ export function InstansiPage({
                     })}
 
                     <path d={areaD} fill="url(#bknTrendFill)" />
-                    <path d={lineD} fill="none" stroke="#2563eb" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={lineD} fill="none" stroke="#3b82f6" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
 
                     {pts.map((p) => (
                       <g key={p.tanggal}>
-                        <circle cx={p.x} cy={p.y} r={4} fill="#ffffff" stroke="#2563eb" strokeWidth={2.5} />
+                        <circle cx={p.x} cy={p.y} r={4} className="fill-white dark:fill-slate-900" stroke="#3b82f6" strokeWidth={2.5} />
                         <text
                           x={p.x}
                           y={H - 8}
                           textAnchor="middle"
-                          className="fill-slate-500 text-[10px] font-semibold"
+                          className="fill-slate-500 text-[10px] font-semibold dark:fill-slate-400"
                         >
                           {p.label}
                         </text>
@@ -370,14 +370,14 @@ export function InstansiPage({
             </div>
 
             {/* Top Lonjakan Harian */}
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4">
-              <div className="text-xs font-extrabold text-slate-900">Top Lonjakan Harian</div>
-              <p className="mt-0.5 text-[11px] text-slate-500">
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-800/40">
+              <div className="text-xs font-extrabold text-slate-900 dark:text-white">Top Lonjakan Harian</div>
+              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                 Kenaikan {basis === 'submit' ? 'submit' : 'pelamar'} terbesar sejak snapshot sebelumnya
               </p>
               <div className="mt-3 space-y-2">
                 {topLonjakan.length === 0 ? (
-                  <p className="text-xs text-slate-500">Belum ada perubahan angka pada snapshot terbaru.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Belum ada perubahan angka pada snapshot terbaru.</p>
                 ) : (
                   topLonjakan.map((item) => (
                     <button
@@ -386,14 +386,14 @@ export function InstansiPage({
                       onClick={() => setTrendTarget(item.instansi)}
                       className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors ${
                         trendTarget === item.instansi
-                          ? 'border-blue-300 bg-blue-50/80'
-                          : 'border-slate-200/80 bg-white hover:border-blue-200'
+                          ? 'border-blue-300 bg-blue-50/80 dark:border-blue-600 dark:bg-blue-950/60'
+                          : 'border-slate-200/80 bg-white hover:border-blue-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-700'
                       }`}
                     >
-                      <span className="truncate text-xs font-bold text-slate-800">
+                      <span className="truncate text-xs font-bold text-slate-800 dark:text-slate-200">
                         {shortInst(item.instansi)}
                       </span>
-                      <span className="shrink-0 rounded-md bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700">
+                      <span className="shrink-0 rounded-md bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
                         +{fmtN(item.delta)}
                       </span>
                     </button>
@@ -406,17 +406,17 @@ export function InstansiPage({
       </section>
 
       {/* Peta Keketatan 19 Instansi */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
               <Building2 className="h-3.5 w-3.5" />
               Peta Persaingan Nasional
             </div>
-            <h3 className="mt-0.5 text-base font-extrabold text-slate-900 sm:text-lg">
+            <h3 className="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
               Keketatan 19 Instansi Pusat
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               Klik instansi mana saja untuk langsung melihat daftar formasinya di menu Jelajah Formasi.
             </p>
           </div>
@@ -436,8 +436,8 @@ export function InstansiPage({
                 onClick={() => setIsort(opt.id)}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                   isort === opt.id
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
+                    ? 'bg-slate-900 text-white dark:bg-blue-600'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                 }`}
               >
                 {opt.label}
@@ -447,7 +447,7 @@ export function InstansiPage({
         </div>
 
         {/* Legend */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-slate-600">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5">
             <i className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Longgar (≤ 1:10)
           </span>
@@ -477,44 +477,44 @@ export function InstansiPage({
                 onClick={() => onSelectInst(s.instansi)}
                 className={`group flex w-full flex-col gap-2 rounded-xl border p-3 text-left transition-all sm:flex-row sm:items-center sm:gap-4 ${
                   isSel
-                    ? 'border-blue-400 bg-blue-50/70 ring-1 ring-blue-300'
-                    : 'border-slate-100 bg-slate-50/60 hover:border-blue-200 hover:bg-white'
+                    ? 'border-blue-400 bg-blue-50/70 ring-1 ring-blue-300 dark:border-blue-600 dark:bg-blue-950/50 dark:ring-blue-700'
+                    : 'border-slate-100 bg-slate-50/60 hover:border-blue-200 hover:bg-white dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-blue-700 dark:hover:bg-slate-800/80'
                 }`}
               >
                 <div className="min-w-0 sm:w-[44%] sm:shrink-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="truncate text-xs font-bold text-slate-900 group-hover:text-blue-700 sm:text-sm">
+                    <span className="truncate text-xs font-bold text-slate-900 group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400 sm:text-sm">
                       {shortInst(s.instansi)}
                     </span>
                     <InstSkbPill catCount={skbCnt.cat} mixCount={skbCnt.mix} />
                     {isStale && s.updatedAt && (
                       <span
                         title={`Data instansi ini terakhir diperbarui BKN pada ${s.updatedAt}`}
-                        className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800"
+                        className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300"
                       >
                         per {fmtShortDay(s.updatedAt)}
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                     <span>
                       {fmtN(basis === 'submit' ? s.submitBkn : s.pelamarBkn)}{' '}
                       {basis === 'submit' ? 'submit' : 'pelamar'}
                     </span>
                     {deltaInfo && deltaInfo.delta > 0 && (
-                      <span className="rounded bg-emerald-50 px-1.5 py-0.2 font-mono text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200/80">
+                      <span className="rounded bg-emerald-50 px-1.5 py-0.2 font-mono text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:ring-emerald-800/70">
                         +{fmtN(deltaInfo.delta)}
                       </span>
                     )}
                     <span>
                       · {fmtN(s.totalKebutuhanInstansi)} kursi total ·{' '}
-                      <strong className="text-slate-700">{fmtN(s.kebutuhanTI)} kursi TI</strong>
+                      <strong className="text-slate-700 dark:text-slate-200">{fmtN(s.kebutuhanTI)} kursi TI</strong>
                     </span>
                   </div>
                 </div>
 
                 <div className="flex flex-1 items-center gap-3">
-                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200/80">
+                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
                     <div
                       className={`h-full origin-left rounded-full transition-transform duration-300 ${TIER_FILL[tier]}`}
                       style={{ transform: `scaleX(${scale.toFixed(4)})` }}
@@ -522,7 +522,7 @@ export function InstansiPage({
                   </div>
                   <div className="flex w-20 shrink-0 items-center justify-end gap-1">
                     <RatioBadge ratio={val} />
-                    <ArrowRight className="hidden h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600 sm:block" />
+                    <ArrowRight className="hidden h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600 dark:text-slate-500 dark:group-hover:text-blue-400 sm:block" />
                   </div>
                 </div>
               </button>
@@ -534,12 +534,14 @@ export function InstansiPage({
       {/* Top 10 Provinsi + Komposisi Jurusan */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Top 10 Provinsi */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+        <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-blue-600" />
+            <MapPin className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             <div>
-              <h3 className="text-sm font-extrabold text-slate-900 sm:text-base">Top 10 Provinsi</h3>
-              <p className="text-[11px] text-slate-500">Kursi TI terbanyak · klik provinsi untuk memfilter formasi</p>
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white sm:text-base">Top 10 Provinsi</h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Kursi TI terbanyak · klik provinsi untuk memfilter formasi
+              </p>
             </div>
           </div>
 
@@ -553,19 +555,23 @@ export function InstansiPage({
                   type="button"
                   onClick={() => onSelectProv(p.k)}
                   className={`group flex w-full flex-col gap-1 rounded-xl p-2 text-left transition-colors ${
-                    isSel ? 'bg-blue-50 ring-1 ring-blue-200' : 'hover:bg-slate-50'
+                    isSel
+                      ? 'bg-blue-50 ring-1 ring-blue-200 dark:bg-blue-950/50 dark:ring-blue-800'
+                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-800 group-hover:text-blue-700">{p.k}</span>
-                    <span className="font-mono text-[11px] text-slate-600">
-                      <strong className="text-slate-900">{fmtN(p.seats)}</strong> kursi · {p.n} formasi (~
+                    <span className="font-bold text-slate-800 group-hover:text-blue-700 dark:text-slate-200 dark:group-hover:text-blue-400">
+                      {p.k}
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                      <strong className="text-slate-900 dark:text-white">{fmtN(p.seats)}</strong> kursi · {p.n} formasi (~
                       {rtxt(p.sr / p.n)})
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
-                      className="h-full origin-left rounded-full bg-blue-600 transition-transform duration-300"
+                      className="h-full origin-left rounded-full bg-blue-600 transition-transform duration-300 dark:bg-blue-500"
                       style={{ transform: `scaleX(${scale.toFixed(4)})` }}
                     />
                   </div>
@@ -576,13 +582,17 @@ export function InstansiPage({
         </section>
 
         {/* Komposisi Jurusan */}
-        <section className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+        <section className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
           <div>
             <div className="flex items-center gap-2">
-              <PieChart className="h-4 w-4 text-emerald-600" />
+              <PieChart className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <div>
-                <h3 className="text-sm font-extrabold text-slate-900 sm:text-base">Komposisi Jurusan Pesaing</h3>
-                <p className="text-[11px] text-slate-500">Klik kategori untuk menyaring formasi sesuai kekhususan TI</p>
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white sm:text-base">
+                  Komposisi Jurusan Pesaing
+                </h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Klik kategori untuk menyaring formasi sesuai kekhususan TI
+                </p>
               </div>
             </div>
 
@@ -594,7 +604,7 @@ export function InstansiPage({
                 aria-label="Diagram donat komposisi kategori jurusan"
               >
                 {jurusanStats.total === 0 ? (
-                  <circle r={R} cx={80} cy={80} fill="none" stroke="#e2e8f0" strokeWidth={24} />
+                  <circle r={R} cx={80} cy={80} fill="none" stroke="#334155" strokeWidth={24} />
                 ) : (
                   jurusanStats.cats.map((cat) => {
                     const len = (jurusanStats.cnt[cat] / jurusanStats.total) * C;
@@ -616,10 +626,20 @@ export function InstansiPage({
                     ) : null;
                   })
                 )}
-                <text x="80" y="79" textAnchor="middle" className="fill-slate-900 font-mono text-2xl font-extrabold">
+                <text
+                  x="80"
+                  y="79"
+                  textAnchor="middle"
+                  className="fill-slate-900 font-mono text-2xl font-extrabold dark:fill-white"
+                >
                   {fmtN(jurusanStats.total)}
                 </text>
-                <text x="80" y="98" textAnchor="middle" className="fill-slate-500 text-[11px] font-medium">
+                <text
+                  x="80"
+                  y="98"
+                  textAnchor="middle"
+                  className="fill-slate-500 text-[11px] font-medium dark:fill-slate-400"
+                >
                   formasi
                 </text>
               </svg>
@@ -636,8 +656,8 @@ export function InstansiPage({
                       onClick={() => onSelectKat(cat)}
                       className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-all ${
                         isSel
-                          ? 'border-blue-400 bg-blue-50/70'
-                          : 'border-slate-200/80 bg-slate-50/60 hover:border-blue-200 hover:bg-white'
+                          ? 'border-blue-400 bg-blue-50/70 dark:border-blue-600 dark:bg-blue-950/50'
+                          : 'border-slate-200/80 bg-slate-50/60 hover:border-blue-200 hover:bg-white dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-blue-700 dark:hover:bg-slate-800/80'
                       }`}
                     >
                       <span
@@ -646,10 +666,12 @@ export function InstansiPage({
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-extrabold text-slate-900">{cat}</span>
-                          <span className="font-mono text-xs font-bold text-slate-700">{fmt1(pct)}%</span>
+                          <span className="text-xs font-extrabold text-slate-900 dark:text-white">{cat}</span>
+                          <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-300">
+                            {fmt1(pct)}%
+                          </span>
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500">
+                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                           {fmtN(cnt)} formasi · {fmtN(jurusanStats.seat[cat])} kursi · {KDESC[cat]}
                         </div>
                       </div>
@@ -663,15 +685,15 @@ export function InstansiPage({
       </div>
 
       {/* Ringkasan Matriks SKB 19 Instansi */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-violet-600" />
+            <ShieldCheck className="h-4 w-4 text-violet-600 dark:text-violet-400" />
             <div>
-              <h3 className="text-sm font-extrabold text-slate-900 sm:text-base">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white sm:text-base">
                 Matriks Tipe SKB 19 Instansi
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Perbandingan cepat instansi Full CAT BKN vs SKB Campuran (wawancara, psikotes, praktik, kesehatan)
               </p>
             </div>
@@ -679,7 +701,7 @@ export function InstansiPage({
           <button
             type="button"
             onClick={() => setShowSkbMatrix((v) => !v)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             {showSkbMatrix ? 'Sembunyikan matriks' : 'Tampilkan matriks 19 instansi'}
           </button>
@@ -690,19 +712,21 @@ export function InstansiPage({
             {Object.entries(SKB_PROFILES).map(([inst, prof]) => (
               <div
                 key={inst}
-                className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5"
+                className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-xs font-extrabold text-slate-900">{shortInst(inst)}</span>
+                    <span className="text-xs font-extrabold text-slate-900 dark:text-white">{shortInst(inst)}</span>
                     <SkbPill tipe={prof.tipe} />
                   </div>
-                  <p className="mt-1 text-[11px] font-medium text-slate-600">{prof.label}</p>
-                  <ul className="mt-2 space-y-1 text-[11px] text-slate-600">
+                  <p className="mt-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">{prof.label}</p>
+                  <ul className="mt-2 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
                     {prof.items.map((it) => (
                       <li key={it.nama} className="flex items-baseline justify-between gap-2">
                         <span className="truncate">{it.nama}</span>
-                        <span className="shrink-0 font-mono font-semibold text-slate-800">{it.bobot}</span>
+                        <span className="shrink-0 font-mono font-semibold text-slate-800 dark:text-slate-200">
+                          {it.bobot}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -710,7 +734,7 @@ export function InstansiPage({
                 <button
                   type="button"
                   onClick={() => onSelectInst(inst)}
-                  className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700"
+                  className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                 >
                   Lihat formasi instansi ini <ArrowRight className="h-3 w-3" />
                 </button>

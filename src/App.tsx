@@ -42,11 +42,21 @@ function readMenuFromHash(): MenuId {
   return VALID_MENUS.includes(hash) ? hash : 'ringkasan';
 }
 
+function readInitialTheme(): 'light' | 'dark' {
+  const saved = lsGet<string | null>('cpns_theme', null);
+  if (saved === 'dark' || saved === 'light') return saved;
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
+  }
+  return 'light';
+}
+
 export default function App() {
   const [dataset, setDataset] = useState<CpnsDataset | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [menu, setMenu] = useState<MenuId>(readMenuFromHash);
+  const [theme, setTheme] = useState<'light' | 'dark'>(readInitialTheme);
   const [basis, setBasis] = useState<BasisType>(() =>
     lsGet<string>('cpns_basis', 'pelamar') === 'submit' ? 'submit' : 'pelamar',
   );
@@ -107,6 +117,19 @@ export default function App() {
       cancelled = true;
     };
   }, []);
+
+  // Apply theme class & meta theme-color
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#020617' : '#0f1c3f');
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    lsSet('cpns_theme', next);
+  }, [theme]);
 
   // Hash navigation sync
   useEffect(() => {
@@ -336,11 +359,11 @@ export default function App() {
 
   if (loadError) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-slate-50 p-6">
-        <div className="max-w-md rounded-2xl border border-rose-200 bg-white p-6 text-center shadow-sm">
+      <div className="flex min-h-dvh items-center justify-center bg-slate-50 p-6 dark:bg-slate-950">
+        <div className="max-w-md rounded-2xl border border-rose-200 bg-white p-6 text-center shadow-sm dark:border-rose-900 dark:bg-slate-900">
           <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
-          <h1 className="mt-3 text-base font-extrabold text-slate-900">Gagal Memuat Data Formasi</h1>
-          <p className="mt-1 text-xs text-slate-600">{loadError}</p>
+          <h1 className="mt-3 text-base font-extrabold text-slate-900 dark:text-white">Gagal Memuat Data Formasi</h1>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{loadError}</p>
         </div>
       </div>
     );
@@ -348,8 +371,8 @@ export default function App() {
 
   if (!dataset) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-slate-50 p-6 text-slate-600">
-        <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-slate-50 p-6 text-slate-600 dark:bg-slate-950 dark:text-slate-300">
+        <Loader2 className="h-7 w-7 animate-spin text-blue-600 dark:text-blue-400" />
         <p className="text-sm font-semibold">Memuat 1.095 formasi CPNS Informatika 2026…</p>
       </div>
     );
@@ -365,6 +388,8 @@ export default function App() {
           onSelectMenu={navigate}
           basis={basis}
           onChangeBasis={handleChangeBasis}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
           onOpenFormula={() => setFormulaOpen(true)}
           meta={dataset.meta}
           favCount={favRows.length}
