@@ -51,6 +51,44 @@ export interface InstansiStat {
   khususTI: number;
   semiLintas: number;
   lintasUmum: number;
+  updatedAt?: string;
+}
+
+export interface BknNasionalStats {
+  totalInstansiPusat: number;
+  totalPelamar: number;
+  totalSubmit: number;
+  belumSubmit: number;
+}
+
+export interface BknInstansiEntry {
+  pelamar: number;
+  submit: number;
+  totalKebutuhanInstansi: number;
+  updatedAt: string;
+}
+
+export interface BknHistoryEntry {
+  tanggal: string;
+  label: string;
+  nasional: {
+    pelamar: number;
+    submit: number;
+  };
+  instansi: Record<string, { pelamar: number; submit: number }>;
+}
+
+export interface BknStatsFile {
+  metadata: {
+    sumber: string;
+    tanggalSnapshot: string;
+    labelTanggal: string;
+    batasPendaftaran: string;
+    nasional: BknNasionalStats;
+    catatan?: string;
+  };
+  instansi: Record<string, BknInstansiEntry>;
+  history: BknHistoryEntry[];
 }
 
 export interface CpnsMeta {
@@ -78,6 +116,7 @@ export interface CpnsDataset {
   meta: CpnsMeta;
   instansiStats: InstansiStat[];
   rows: FormasiRow[];
+  bknHistory?: BknHistoryEntry[];
 }
 
 export interface CalcResult {

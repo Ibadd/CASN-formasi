@@ -15,6 +15,7 @@ import {
   loadValidatedFav,
   lsGet,
   lsSet,
+  mergeBknStats,
   parseImportPayload,
 } from './lib/model';
 import { ComparePage } from './pages/ComparePage';
@@ -24,6 +25,7 @@ import { JadwalPage } from './pages/JadwalPage';
 import { OverviewPage } from './pages/OverviewPage';
 import type {
   BasisType,
+  BknStatsFile,
   CpnsDataset,
   FilterState,
   InstansiStat,
@@ -76,18 +78,23 @@ export default function App() {
     setToast(null);
   }, []);
 
-  // Load dataset
+  // Load dataset + BKN stats in parallel (safe fallback to data.json if bkn-stats.json fails)
   useEffect(() => {
     let cancelled = false;
-    fetch('./data.json')
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<CpnsDataset>;
-      })
-      .then((data) => {
+    const dataPromise = fetch('./data.json').then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<CpnsDataset>;
+    });
+    const bknPromise = fetch('./bkn-stats.json')
+      .then((res) => (res.ok ? (res.json() as Promise<BknStatsFile>) : null))
+      .catch(() => null);
+
+    Promise.all([dataPromise, bknPromise])
+      .then(([rawData, bknStats]) => {
         if (cancelled) return;
-        const validIds = new Set(data.rows.map((r) => r.id));
-        setDataset(data);
+        const merged = mergeBknStats(rawData, bknStats);
+        const validIds = new Set(merged.rows.map((r) => r.id));
+        setDataset(merged);
         setActual(loadValidatedActual(validIds));
         setFav(loadValidatedFav(validIds));
         setCmp(loadValidatedCmp(validIds));
@@ -405,6 +412,8 @@ export default function App() {
                 <InstansiPage
                   rows={annotatedRows}
                   instansiStats={dataset.instansiStats}
+                  meta={dataset.meta}
+                  bknHistory={dataset.bknHistory ?? []}
                   basis={basis}
                   selectedInst={filters.inst}
                   selectedProv={filters.prov}
@@ -435,6 +444,7 @@ export default function App() {
         <DetailModal
           row={activeDetailRow}
           instStat={activeDetailRow ? instByName[activeDetailRow.instansi] : undefined}
+          latestBknDate={dataset.meta.bkn?.snapshot?.slice(0, 10)}
           basis={basis}
           isFav={activeDetailRow ? !!fav[activeDetailRow.id] : false}
           isCmp={activeDetailRow ? cmp.includes(activeDetailRow.id) : false}

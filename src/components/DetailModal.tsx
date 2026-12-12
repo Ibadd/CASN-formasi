@@ -14,7 +14,9 @@ import { getSkbProfile, SKD_ROWS } from '../data/reference';
 import {
   BASIS_LABEL,
   fmtN,
+  fmtShortDay,
   formatSummaryText,
+  isOlderSnapshotDate,
   probTxt,
   ratioTier,
   rp,
@@ -26,6 +28,7 @@ import { KategoriPill, SkbPill, StatusBadge, TIER_TEXT } from './Badges';
 export function DetailModal({
   row,
   instStat,
+  latestBknDate,
   basis,
   isFav,
   isCmp,
@@ -37,6 +40,7 @@ export function DetailModal({
 }: {
   row: AnnotatedRow | null;
   instStat?: InstansiStat;
+  latestBknDate?: string;
   basis: BasisType;
   isFav: boolean;
   isCmp: boolean;
@@ -210,8 +214,13 @@ export function DetailModal({
                 </div>
                 <div>
                   <span className="text-slate-500">Pelamar BKN Instansi</span>
-                  <div className="mt-0.5 font-mono font-semibold text-slate-900">
-                    {instStat ? fmtN(instStat.pelamarBkn) : '-'}
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono font-semibold text-slate-900">
+                    <span>{instStat ? fmtN(instStat.pelamarBkn) : '-'}</span>
+                    {instStat?.updatedAt && isOlderSnapshotDate(instStat.updatedAt, latestBknDate) && (
+                      <span className="rounded bg-amber-100 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-amber-800">
+                        per {fmtShortDay(instStat.updatedAt)}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div>

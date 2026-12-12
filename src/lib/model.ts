@@ -2,7 +2,9 @@ import { getSkbProfile } from '../data/reference';
 import type {
   AnnotatedRow,
   BasisType,
+  BknStatsFile,
   CalcResult,
+  CpnsDataset,
   FilterState,
   FormasiRow,
   RatioTier,
@@ -81,6 +83,100 @@ export function todayDay(): Date {
 
 export function fmtDate(d: Date): string {
   return `${d.getDate()} ${ID_BULAN[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+export function fmtShortDay(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const monthIdx = Number(m[2]) - 1;
+  const day = Number(m[3]);
+  return `${day} ${ID_BULAN[monthIdx] ?? m[2]}`;
+}
+
+export function isOlderSnapshotDate(updatedAt?: string, latestSnapshot?: string): boolean {
+  if (!updatedAt || !latestSnapshot) return false;
+  return updatedAt.slice(0, 10) < latestSnapshot.slice(0, 10);
+}
+
+export function mergeBknStats(dataset: CpnsDataset, bknStats: BknStatsFile | null): CpnsDataset {
+  if (!bknStats || !bknStats.instansi || !bknStats.metadata) {
+    const fallbackDate = dataset.meta.bkn?.snapshot?.slice(0, 10);
+    return {
+      ...dataset,
+      instansiStats: dataset.instansiStats.map((s) => ({
+        ...s,
+        updatedAt: s.updatedAt ?? fallbackDate,
+      })),
+      bknHistory: dataset.bknHistory ?? [],
+    };
+  }
+
+  const metaBkn = bknStats.metadata;
+  const nas = metaBkn.nasional;
+  const latestDate = metaBkn.tanggalSnapshot?.slice(0, 10);
+
+  const instansiStats = dataset.instansiStats.map((s) => {
+    const entry = bknStats.instansi[s.instansi];
+    if (!entry) {
+      return { ...s, updatedAt: s.updatedAt ?? latestDate };
+    }
+    const totalKebutuhanInstansi =
+      entry.totalKebutuhanInstansi > 0 ? entry.totalKebutuhanInstansi : s.totalKebutuhanInstansi;
+    const pelamarBkn = entry.pelamar;
+    const submitBkn = entry.submit;
+    return {
+      ...s,
+      pelamarBkn,
+      submitBkn,
+      totalKebutuhanInstansi,
+      rasioInstansiPelamar: totalKebutuhanInstansi > 0 ? pelamarBkn / totalKebutuhanInstansi : 0,
+      rasioInstansiSubmit: totalKebutuhanInstansi > 0 ? submitBkn / totalKebutuhanInstansi : 0,
+      updatedAt: entry.updatedAt || latestDate,
+    };
+  });
+
+  const rows = dataset.rows.map((r) => {
+    const entry = bknStats.instansi[r.instansi];
+    if (!entry) return r;
+    const totalKebutuhanInstansi =
+      entry.totalKebutuhanInstansi > 0 ? entry.totalKebutuhanInstansi : r.totalKebutuhanInstansi;
+    const pelamarBkn = entry.pelamar;
+    const submitBkn = entry.submit;
+    return {
+      ...r,
+      totalKebutuhanInstansi,
+      pelamarBkn,
+      submitBkn,
+      rasioInstansiPelamar: totalKebutuhanInstansi > 0 ? pelamarBkn / totalKebutuhanInstansi : 0,
+      rasioInstansiSubmit: totalKebutuhanInstansi > 0 ? submitBkn / totalKebutuhanInstansi : 0,
+    };
+  });
+
+  return {
+    ...dataset,
+    meta: {
+      ...dataset.meta,
+      bkn: {
+        ...dataset.meta.bkn,
+        sumber: metaBkn.sumber || dataset.meta.bkn?.sumber,
+        snapshot: metaBkn.tanggalSnapshot || dataset.meta.bkn?.snapshot,
+        labelTanggal: metaBkn.labelTanggal || dataset.meta.bkn?.labelTanggal,
+        batasPendaftaran: metaBkn.batasPendaftaran || dataset.meta.bkn?.batasPendaftaran,
+        catatan: metaBkn.catatan ?? dataset.meta.bkn?.catatan,
+        nasional: nas
+          ? {
+              total_instansi_pusat: nas.totalInstansiPusat,
+              total_pelamar: nas.totalPelamar,
+              total_submit: nas.totalSubmit,
+              belum_submit: nas.belumSubmit,
+            }
+          : dataset.meta.bkn?.nasional,
+      },
+    },
+    instansiStats,
+    rows,
+    bknHistory: Array.isArray(bknStats.history) ? bknStats.history : [],
+  };
 }
 
 export function fmtDateRange(startIso: string, endIso: string): string {

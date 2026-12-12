@@ -1,8 +1,18 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Building2, MapPin, PieChart, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Building2, CalendarDays, MapPin, PieChart, ShieldCheck, TrendingUp } from 'lucide-react';
 import { SKB_PROFILES } from '../data/reference';
-import { clamp, fmt1, fmtN, ratioTier, rtxt, shortInst } from '../lib/model';
-import type { AnnotatedRow, BasisType, InstansiStat, InstSortKey } from '../types';
+import {
+  BASIS_LABEL,
+  clamp,
+  fmt1,
+  fmtN,
+  fmtShortDay,
+  isOlderSnapshotDate,
+  ratioTier,
+  rtxt,
+  shortInst,
+} from '../lib/model';
+import type { AnnotatedRow, BasisType, BknHistoryEntry, CpnsMeta, InstansiStat, InstSortKey } from '../types';
 import { InstSkbPill, RatioBadge, SkbPill } from '../components/Badges';
 
 const KCOL: Record<string, string> = {
@@ -25,6 +35,8 @@ const TIER_FILL = {
 export function InstansiPage({
   rows,
   instansiStats,
+  meta,
+  bknHistory,
   basis,
   selectedInst,
   selectedProv,
@@ -35,6 +47,8 @@ export function InstansiPage({
 }: {
   rows: AnnotatedRow[];
   instansiStats: InstansiStat[];
+  meta: CpnsMeta;
+  bknHistory: BknHistoryEntry[];
   basis: BasisType;
   selectedInst: string;
   selectedProv: string;
@@ -45,6 +59,66 @@ export function InstansiPage({
 }) {
   const [isort, setIsort] = useState<InstSortKey>('longgar');
   const [showSkbMatrix, setShowSkbMatrix] = useState(false);
+  const [trendTarget, setTrendTarget] = useState<string>('__nasional__');
+
+  const latestBknDate = meta.bkn?.snapshot?.slice(0, 10);
+  const hasTrend = bknHistory.length >= 2;
+
+  const instDeltaMap = useMemo(() => {
+    const out: Record<string, { delta: number; pct: number; cur: number; prev: number }> = {};
+    if (bknHistory.length < 2) return out;
+    const prevSnap = bknHistory[bknHistory.length - 2];
+    const latestSnap = bknHistory[bknHistory.length - 1];
+    for (const s of instansiStats) {
+      const prevVal = prevSnap.instansi?.[s.instansi]?.[basis] ?? 0;
+      const curVal = latestSnap.instansi?.[s.instansi]?.[basis] ?? 0;
+      const delta = curVal - prevVal;
+      const pct = prevVal > 0 ? (delta / prevVal) * 100 : 0;
+      out[s.instansi] = { delta, pct, cur: curVal, prev: prevVal };
+    }
+    return out;
+  }, [bknHistory, instansiStats, basis]);
+
+  const topLonjakan = useMemo(() => {
+    if (!hasTrend) return [];
+    return Object.entries(instDeltaMap)
+      .map(([instansi, info]) => ({ instansi, ...info }))
+      .filter((x) => x.delta > 0)
+      .sort((a, b) => b.delta - a.delta)
+      .slice(0, 5);
+  }, [hasTrend, instDeltaMap]);
+
+  const trendSeries = useMemo(() => {
+    return bknHistory.map((h) => {
+      const value =
+        trendTarget === '__nasional__'
+          ? h.nasional[basis]
+          : (h.instansi?.[trendTarget]?.[basis] ?? 0);
+      return {
+        tanggal: h.tanggal,
+        label: h.label || fmtShortDay(h.tanggal),
+        value,
+      };
+    });
+  }, [bknHistory, trendTarget, basis]);
+
+  const trendSummary = useMemo(() => {
+    if (trendSeries.length < 2) return null;
+    const prev = trendSeries[trendSeries.length - 2].value;
+    const cur = trendSeries[trendSeries.length - 1].value;
+    const delta = cur - prev;
+    const pct = prev > 0 ? (delta / prev) * 100 : 0;
+    return { cur, prev, delta, pct };
+  }, [trendSeries]);
+
+  const firstSnapLabel = useMemo(() => {
+    if (bknHistory.length > 0) {
+      const d = bknHistory[0].tanggal;
+      const year = d.slice(0, 4);
+      return `${fmtShortDay(d)} ${year}`;
+    }
+    return '11 Des 2026';
+  }, [bknHistory]);
 
   const instSkbMap = useMemo(() => {
     const map: Record<string, { cat: number; mix: number }> = {};
@@ -105,6 +179,232 @@ export function InstansiPage({
 
   return (
     <div className="space-y-6">
+      {/* Tren Pelamar Harian */}
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
+              <TrendingUp className="h-3.5 w-3.5" />
+              Pemantauan Harian BKN
+            </div>
+            <h3 className="mt-0.5 text-base font-extrabold text-slate-900 sm:text-lg">
+              Tren Pelamar Harian
+            </h3>
+          </div>
+
+          {hasTrend ? (
+            <div className="flex items-center gap-2">
+              <label htmlFor="trendTargetSelect" className="sr-only">
+                Pilih cakupan grafik tren
+              </label>
+              <select
+                id="trendTargetSelect"
+                value={trendTarget}
+                onChange={(e) => setTrendTarget(e.target.value)}
+                className="max-w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none"
+              >
+                <option value="__nasional__">Nasional ({meta.bkn?.nasional?.total_instansi_pusat ?? 23} Instansi Pusat)</option>
+                {instansiStats.map((s) => (
+                  <option key={s.instansi} value={s.instansi}>
+                    {shortInst(s.instansi)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700 ring-1 ring-blue-200/70">
+              <CalendarDays className="h-3 w-3" />
+              Snapshot Perdana
+            </span>
+          )}
+        </div>
+
+        {!hasTrend ? (
+          <div className="mt-3 flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold leading-relaxed text-slate-700 sm:text-sm">
+                Snapshot perdana {firstSnapLabel} — grafik tren kenaikan harian otomatis aktif setelah pembaruan berikutnya.
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">
+                Basis aktif: <strong className="text-slate-700">{BASIS_LABEL[basis]}</strong> · Batas pendaftaran:{' '}
+                <strong className="text-slate-700">{meta.bkn?.batasPendaftaran || '21 Desember 2026'}</strong>.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <div className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200/80">
+                <div className="text-[10px] font-medium text-slate-500">Pelamar Nasional</div>
+                <div className="font-mono text-sm font-extrabold text-slate-900">
+                  {fmtN(meta.bkn?.nasional?.total_pelamar || 0)}
+                </div>
+              </div>
+              <div className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200/80">
+                <div className="text-[10px] font-medium text-slate-500">Sudah Submit</div>
+                <div className="font-mono text-sm font-extrabold text-blue-700">
+                  {fmtN(meta.bkn?.nasional?.total_submit || 0)}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+            {/* SVG Trend Chart */}
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 lg:col-span-2">
+              {trendSummary && (
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-medium text-slate-500">
+                      {trendTarget === '__nasional__' ? 'Total Nasional' : shortInst(trendTarget)} · {BASIS_LABEL[basis]}
+                    </div>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xl font-extrabold text-slate-900">
+                        {fmtN(trendSummary.cur)}
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
+                          trendSummary.delta >= 0
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-rose-100 text-rose-800'
+                        }`}
+                      >
+                        {trendSummary.delta >= 0 ? '+' : ''}
+                        {fmtN(trendSummary.delta)} ({trendSummary.delta >= 0 ? '+' : ''}
+                        {fmt1(trendSummary.pct)}%)
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    {trendSeries[0].label} – {trendSeries[trendSeries.length - 1].label} ({trendSeries.length} snapshot)
+                  </div>
+                </div>
+              )}
+
+              {(() => {
+                const W = 560;
+                const H = 180;
+                const padL = 54;
+                const padR = 18;
+                const padT = 16;
+                const padB = 28;
+                const plotW = W - padL - padR;
+                const plotH = H - padT - padB;
+                const vals = trendSeries.map((p) => p.value);
+                const minV = Math.min(...vals);
+                const maxV = Math.max(...vals);
+                const span = Math.max(1, maxV - minV);
+                const yMin = Math.max(0, minV - span * 0.15);
+                const yMax = maxV + span * 0.12;
+                const ySpan = Math.max(1, yMax - yMin);
+
+                const pts = trendSeries.map((p, idx) => {
+                  const x =
+                    padL + (trendSeries.length === 1 ? plotW / 2 : (idx / (trendSeries.length - 1)) * plotW);
+                  const y = padT + plotH - ((p.value - yMin) / ySpan) * plotH;
+                  return { ...p, x, y };
+                });
+
+                const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+                const areaD = `${lineD} L${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+                const ticks = [yMin, yMin + ySpan / 2, yMax];
+
+                return (
+                  <svg
+                    viewBox={`0 0 ${W} ${H}`}
+                    className="h-auto w-full overflow-visible"
+                    role="img"
+                    aria-label="Grafik tren pelamar harian BKN"
+                  >
+                    <defs>
+                      <linearGradient id="bknTrendFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#2563eb" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="#2563eb" stopOpacity="0.01" />
+                      </linearGradient>
+                    </defs>
+
+                    {ticks.map((tv, i) => {
+                      const ty = padT + plotH - ((tv - yMin) / ySpan) * plotH;
+                      return (
+                        <g key={i}>
+                          <line
+                            x1={padL}
+                            y1={ty}
+                            x2={W - padR}
+                            y2={ty}
+                            stroke="#e2e8f0"
+                            strokeDasharray="3 3"
+                          />
+                          <text
+                            x={padL - 8}
+                            y={ty + 3.5}
+                            textAnchor="end"
+                            className="fill-slate-400 font-mono text-[10px]"
+                          >
+                            {tv >= 1000000
+                              ? `${(tv / 1000000).toFixed(1)}jt`
+                              : tv >= 1000
+                                ? `${Math.round(tv / 1000)}rb`
+                                : fmtN(tv)}
+                          </text>
+                        </g>
+                      );
+                    })}
+
+                    <path d={areaD} fill="url(#bknTrendFill)" />
+                    <path d={lineD} fill="none" stroke="#2563eb" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+
+                    {pts.map((p) => (
+                      <g key={p.tanggal}>
+                        <circle cx={p.x} cy={p.y} r={4} fill="#ffffff" stroke="#2563eb" strokeWidth={2.5} />
+                        <text
+                          x={p.x}
+                          y={H - 8}
+                          textAnchor="middle"
+                          className="fill-slate-500 text-[10px] font-semibold"
+                        >
+                          {p.label}
+                        </text>
+                      </g>
+                    ))}
+                  </svg>
+                );
+              })()}
+            </div>
+
+            {/* Top Lonjakan Harian */}
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4">
+              <div className="text-xs font-extrabold text-slate-900">Top Lonjakan Harian</div>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                Kenaikan {basis === 'submit' ? 'submit' : 'pelamar'} terbesar sejak snapshot sebelumnya
+              </p>
+              <div className="mt-3 space-y-2">
+                {topLonjakan.length === 0 ? (
+                  <p className="text-xs text-slate-500">Belum ada perubahan angka pada snapshot terbaru.</p>
+                ) : (
+                  topLonjakan.map((item) => (
+                    <button
+                      key={item.instansi}
+                      type="button"
+                      onClick={() => setTrendTarget(item.instansi)}
+                      className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors ${
+                        trendTarget === item.instansi
+                          ? 'border-blue-300 bg-blue-50/80'
+                          : 'border-slate-200/80 bg-white hover:border-blue-200'
+                      }`}
+                    >
+                      <span className="truncate text-xs font-bold text-slate-800">
+                        {shortInst(item.instansi)}
+                      </span>
+                      <span className="shrink-0 rounded-md bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700">
+                        +{fmtN(item.delta)}
+                      </span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
       {/* Peta Keketatan 19 Instansi */}
       <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -167,6 +467,8 @@ export function InstansiPage({
             const scale = clamp(val / maxInstRatio, 0.02, 1);
             const skbCnt = instSkbMap[s.instansi] || { cat: 0, mix: 0 };
             const isSel = selectedInst === s.instansi;
+            const isStale = isOlderSnapshotDate(s.updatedAt, latestBknDate);
+            const deltaInfo = hasTrend ? instDeltaMap[s.instansi] : undefined;
 
             return (
               <button
@@ -185,11 +487,29 @@ export function InstansiPage({
                       {shortInst(s.instansi)}
                     </span>
                     <InstSkbPill catCount={skbCnt.cat} mixCount={skbCnt.mix} />
+                    {isStale && s.updatedAt && (
+                      <span
+                        title={`Data instansi ini terakhir diperbarui BKN pada ${s.updatedAt}`}
+                        className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800"
+                      >
+                        per {fmtShortDay(s.updatedAt)}
+                      </span>
+                    )}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500">
-                    {fmtN(basis === 'submit' ? s.submitBkn : s.pelamarBkn)}{' '}
-                    {basis === 'submit' ? 'submit' : 'pelamar'} · {fmtN(s.totalKebutuhanInstansi)} kursi total ·{' '}
-                    <strong className="text-slate-700">{fmtN(s.kebutuhanTI)} kursi TI</strong>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
+                    <span>
+                      {fmtN(basis === 'submit' ? s.submitBkn : s.pelamarBkn)}{' '}
+                      {basis === 'submit' ? 'submit' : 'pelamar'}
+                    </span>
+                    {deltaInfo && deltaInfo.delta > 0 && (
+                      <span className="rounded bg-emerald-50 px-1.5 py-0.2 font-mono text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200/80">
+                        +{fmtN(deltaInfo.delta)}
+                      </span>
+                    )}
+                    <span>
+                      · {fmtN(s.totalKebutuhanInstansi)} kursi total ·{' '}
+                      <strong className="text-slate-700">{fmtN(s.kebutuhanTI)} kursi TI</strong>
+                    </span>
                   </div>
                 </div>
 
