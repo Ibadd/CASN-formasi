@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, domAnimation, LazyMotion, m, MotionConfig } from 'motion/react';
 import { AlertCircle, Loader2 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { DetailModal } from './components/DetailModal';
 import { FormulaModal } from './components/FormulaModal';
 import { Shell } from './components/Shell';
@@ -489,6 +490,8 @@ export default function App() {
         <FormulaModal open={formulaOpen} onClose={() => setFormulaOpen(false)} meta={dataset.meta} />
 
         <Toast toast={toast} onClose={hideToast} />
+
+        <Analytics />
       </LazyMotion>
     </MotionConfig>
   );
