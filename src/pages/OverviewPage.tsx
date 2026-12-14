@@ -37,6 +37,7 @@ export function OverviewPage({
   onOpenDetail,
   onNavigate,
   onJumpToSkb,
+  onOpenFormula,
 }: {
   rows: AnnotatedRow[];
   instansiStats: InstansiStat[];
@@ -45,6 +46,7 @@ export function OverviewPage({
   onOpenDetail: (id: string) => void;
   onNavigate: (menu: MenuId) => void;
   onJumpToSkb: (skb: SkbType) => void;
+  onOpenFormula: () => void;
 }) {
   const totalSeats = rows.reduce((acc, r) => acc + r.kebutuhan, 0);
   const instCount = new Set(rows.map((r) => r.instansi)).size;
@@ -114,7 +116,15 @@ export function OverviewPage({
             <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
               Pendaftaran dibuka s.d. <strong>{bkn?.batasPendaftaran || '21 Desember 2026'}</strong>. Dashboard mencakup{' '}
               <strong>{instansiStats.length} instansi pusat</strong> dengan formasi Informatika. Basis aktif:{' '}
-              <strong>{BASIS_LABEL[basis]}</strong>.
+              <strong>{BASIS_LABEL[basis]}</strong>.{' '}
+              <button
+                type="button"
+                onClick={onOpenFormula}
+                className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 align-baseline text-[11px] font-semibold text-blue-700 ring-1 ring-blue-200/80 transition-colors hover:bg-blue-100/70 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-800/80 dark:hover:bg-blue-900/60"
+              >
+                <Info className="h-3 w-3" />
+                Aktual vs Estimasi?
+              </button>
             </p>
           </div>
         </div>

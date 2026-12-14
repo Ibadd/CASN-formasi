@@ -414,6 +414,7 @@ export default function App() {
                   onOpenDetail={setDetailId}
                   onNavigate={navigate}
                   onJumpToSkb={jumpToSkb}
+                  onOpenFormula={() => setFormulaOpen(true)}
                 />
               )}
               {menu === 'formasi' && (
@@ -432,6 +433,7 @@ export default function App() {
                   onSetActual={handleSetActual}
                   onExportBackup={handleExportBackup}
                   onImportFile={handleImportFile}
+                  onOpenFormula={() => setFormulaOpen(true)}
                 />
               )}
               {menu === 'instansi' && (
@@ -484,7 +486,7 @@ export default function App() {
           onToast={showToast}
         />
 
-        <FormulaModal open={formulaOpen} onClose={() => setFormulaOpen(false)} />
+        <FormulaModal open={formulaOpen} onClose={() => setFormulaOpen(false)} meta={dataset.meta} />
 
         <Toast toast={toast} onClose={hideToast} />
       </LazyMotion>

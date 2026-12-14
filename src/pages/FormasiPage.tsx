@@ -6,6 +6,7 @@ import {
   ChevronsRight,
   Columns2,
   Download,
+  Info,
   RotateCcw,
   Search,
   SlidersHorizontal,
@@ -40,6 +41,7 @@ export function FormasiPage({
   onSetActual,
   onExportBackup,
   onImportFile,
+  onOpenFormula,
 }: {
   allRows: AnnotatedRow[];
   filteredRows: AnnotatedRow[];
@@ -55,6 +57,7 @@ export function FormasiPage({
   onSetActual: (id: string, val: string) => void;
   onExportBackup: () => void;
   onImportFile: (file: File) => void;
+  onOpenFormula: () => void;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -312,13 +315,23 @@ export function FormasiPage({
 
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
-          Menampilkan{' '}
-          <strong className="text-slate-900 dark:text-white">
-            {sorted.length ? startIdx + 1 : 0}–{Math.min(startIdx + filters.size, sorted.length)}
-          </strong>{' '}
-          dari <strong className="text-slate-900 dark:text-white">{fmtN(sorted.length)}</strong> formasi · basis{' '}
-          <span className="font-semibold text-slate-800 dark:text-slate-200">{BASIS_LABEL[basis]}</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <span>
+            Menampilkan{' '}
+            <strong className="text-slate-900 dark:text-white">
+              {sorted.length ? startIdx + 1 : 0}–{Math.min(startIdx + filters.size, sorted.length)}
+            </strong>{' '}
+            dari <strong className="text-slate-900 dark:text-white">{fmtN(sorted.length)}</strong> formasi · basis{' '}
+            <span className="font-semibold text-slate-800 dark:text-slate-200">{BASIS_LABEL[basis]}</span>
+          </span>
+          <button
+            type="button"
+            onClick={onOpenFormula}
+            className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 ring-1 ring-blue-200/80 transition-colors hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:ring-blue-800/80 dark:hover:bg-blue-900/60"
+          >
+            <Info className="h-3 w-3" />
+            Aktual vs Estimasi?
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

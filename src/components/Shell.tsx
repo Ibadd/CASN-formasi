@@ -194,11 +194,12 @@ export function Shell({
               <button
                 type="button"
                 onClick={onOpenFormula}
-                aria-label="Penjelasan cara hitung rasio"
+                aria-label="Info data aktual vs estimasi dan cara hitung"
+                title="Aktual vs Estimasi & Cara Hitung"
                 className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-blue-600 transition-colors hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/60"
               >
                 <Info className="h-3.5 w-3.5" />
-                Rumus
+                Info Data
               </button>
             </div>
             <div
@@ -311,11 +312,12 @@ export function Shell({
               <button
                 type="button"
                 onClick={onOpenFormula}
-                aria-label="Cara hitung rasio dan peluang"
+                aria-label="Info data aktual vs estimasi dan cara hitung"
+                title="Aktual vs Estimasi & Cara Hitung"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Info className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                <span className="hidden sm:inline">Cara Hitung</span>
+                <span className="hidden sm:inline">Info Data</span>
               </button>
 
               {cmpCount > 0 && activeMenu !== 'bandingkan' && (
