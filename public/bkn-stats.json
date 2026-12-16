@@ -1,131 +1,131 @@
 {
   "metadata": {
-    "sumber": "Badan Kepegawaian Negara (BKN) via portal berita nasional (Tribunnews, CNBC Indonesia, Kayonews)",
-    "tanggalSnapshot": "2026-12-14T14:30:00+07:00",
-    "labelTanggal": "14 Desember 2026, 14.30 WIB",
+    "sumber": "Badan Kepegawaian Negara (BKN) via portal berita nasional (Detik, Kompas, CNN Indonesia, MetroTV News)",
+    "tanggalSnapshot": "2026-12-15T15:00:00+07:00",
+    "labelTanggal": "15 Desember 2026, 15.00 WIB",
     "batasPendaftaran": "21 Desember 2026",
     "nasional": {
       "totalInstansiPusat": 23,
-      "totalPelamar": 1478338,
-      "totalSubmit": 736506,
-      "belumSubmit": 741832
+      "totalPelamar": 1653481,
+      "totalSubmit": 861931,
+      "belumSubmit": 791550
     },
     "catatan": "Angka pelamar dan submit merupakan statistik resmi BKN tingkat instansi (seluruh formasi/jurusan di instansi tersebut), bukan rincian per formasi jabatan."
   },
   "instansi": {
     "Badan Gizi Nasional": {
-      "pelamar": 56712,
-      "submit": 24853,
+      "pelamar": 64026,
+      "submit": 29634,
       "totalKebutuhanInstansi": 1618,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Badan Intelijen Negara": {
-      "pelamar": 5626,
-      "submit": 1119,
+      "pelamar": 6070,
+      "submit": 1340,
       "totalKebutuhanInstansi": 300,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Badan Pengawasan Keuangan dan Pembangunan": {
-      "pelamar": 62884,
-      "submit": 33916,
+      "pelamar": 69341,
+      "submit": 38765,
       "totalKebutuhanInstansi": 2007,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Badan Pusat Statistik": {
-      "pelamar": 121824,
-      "submit": 63441,
+      "pelamar": 141033,
+      "submit": 77351,
       "totalKebutuhanInstansi": 7285,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kejaksaan Republik Indonesia": {
-      "pelamar": 7366,
-      "submit": 2254,
+      "pelamar": 8435,
+      "submit": 2917,
       "totalKebutuhanInstansi": 1660,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Hak Asasi Manusia": {
-      "pelamar": 109066,
-      "submit": 62215,
+      "pelamar": 118535,
+      "submit": 69431,
       "totalKebutuhanInstansi": 1000,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Hukum": {
-      "pelamar": 141086,
-      "submit": 80202,
+      "pelamar": 155774,
+      "submit": 91522,
       "totalKebutuhanInstansi": 1297,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Imigrasi dan Pemasyarakatan": {
-      "pelamar": 196070,
-      "submit": 102614,
+      "pelamar": 218606,
+      "submit": 118994,
       "totalKebutuhanInstansi": 10629,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Kehutanan": {
-      "pelamar": 234001,
-      "submit": 123684,
+      "pelamar": 258903,
+      "submit": 141670,
       "totalKebutuhanInstansi": 70000,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Kelautan dan Perikanan": {
-      "pelamar": 42248,
-      "submit": 22189,
+      "pelamar": 47570,
+      "submit": 26134,
       "totalKebutuhanInstansi": 2132,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
-      "pelamar": 16963,
-      "submit": 7496,
+      "pelamar": 19719,
+      "submit": 9388,
       "totalKebutuhanInstansi": 1049,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Keuangan": {
-      "pelamar": 33126,
-      "submit": 17106,
+      "pelamar": 37242,
+      "submit": 20076,
       "totalKebutuhanInstansi": 1915,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Koperasi": {
-      "pelamar": 47774,
-      "submit": 26338,
+      "pelamar": 52197,
+      "submit": 29557,
       "totalKebutuhanInstansi": 986,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Luar Negeri": {
-      "pelamar": 5681,
-      "submit": 1937,
+      "pelamar": 6436,
+      "submit": 2395,
       "totalKebutuhanInstansi": 285,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Pendidikan Dasar dan Menengah": {
-      "pelamar": 66520,
-      "submit": 25791,
+      "pelamar": 76019,
+      "submit": 32109,
       "totalKebutuhanInstansi": 3187,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
-      "pelamar": 46275,
-      "submit": 18411,
+      "pelamar": 58245,
+      "submit": 25509,
       "totalKebutuhanInstansi": 10456,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kementerian Pertanian": {
-      "pelamar": 84075,
-      "submit": 43888,
+      "pelamar": 94978,
+      "submit": 51910,
       "totalKebutuhanInstansi": 2364,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Kepolisian Negara": {
-      "pelamar": 14545,
-      "submit": 5380,
+      "pelamar": 15692,
+      "submit": 6237,
       "totalKebutuhanInstansi": 750,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     },
     "Mahkamah Agung RI": {
-      "pelamar": 61917,
-      "submit": 18793,
+      "pelamar": 68227,
+      "submit": 23147,
       "totalKebutuhanInstansi": 4430,
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-15"
     }
   },
   "history": [
@@ -384,6 +384,92 @@
         "Mahkamah Agung RI": {
           "pelamar": 61917,
           "submit": 18793
+        }
+      }
+    },
+    {
+      "tanggal": "2026-12-15",
+      "label": "15 Des",
+      "nasional": {
+        "pelamar": 1653481,
+        "submit": 861931
+      },
+      "instansi": {
+        "Badan Gizi Nasional": {
+          "pelamar": 64026,
+          "submit": 29634
+        },
+        "Badan Intelijen Negara": {
+          "pelamar": 6070,
+          "submit": 1340
+        },
+        "Badan Pengawasan Keuangan dan Pembangunan": {
+          "pelamar": 69341,
+          "submit": 38765
+        },
+        "Badan Pusat Statistik": {
+          "pelamar": 141033,
+          "submit": 77351
+        },
+        "Kejaksaan Republik Indonesia": {
+          "pelamar": 8435,
+          "submit": 2917
+        },
+        "Kementerian Hak Asasi Manusia": {
+          "pelamar": 118535,
+          "submit": 69431
+        },
+        "Kementerian Hukum": {
+          "pelamar": 155774,
+          "submit": 91522
+        },
+        "Kementerian Imigrasi dan Pemasyarakatan": {
+          "pelamar": 218606,
+          "submit": 118994
+        },
+        "Kementerian Kehutanan": {
+          "pelamar": 258903,
+          "submit": 141670
+        },
+        "Kementerian Kelautan dan Perikanan": {
+          "pelamar": 47570,
+          "submit": 26134
+        },
+        "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+          "pelamar": 19719,
+          "submit": 9388
+        },
+        "Kementerian Keuangan": {
+          "pelamar": 37242,
+          "submit": 20076
+        },
+        "Kementerian Koperasi": {
+          "pelamar": 52197,
+          "submit": 29557
+        },
+        "Kementerian Luar Negeri": {
+          "pelamar": 6436,
+          "submit": 2395
+        },
+        "Kementerian Pendidikan Dasar dan Menengah": {
+          "pelamar": 76019,
+          "submit": 32109
+        },
+        "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
+          "pelamar": 58245,
+          "submit": 25509
+        },
+        "Kementerian Pertanian": {
+          "pelamar": 94978,
+          "submit": 51910
+        },
+        "Kepolisian Negara": {
+          "pelamar": 15692,
+          "submit": 6237
+        },
+        "Mahkamah Agung RI": {
+          "pelamar": 68227,
+          "submit": 23147
         }
       }
     }
