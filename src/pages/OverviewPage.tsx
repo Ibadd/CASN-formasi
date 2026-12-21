@@ -114,7 +114,11 @@ export function OverviewPage({
               </span>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              Pendaftaran dibuka s.d. <strong>{bkn?.batasPendaftaran || '21 Desember 2026'}</strong>. Dashboard mencakup{' '}
+              Pendaftaran dibuka s.d. <strong>{bkn?.batasPendaftaran || '27 Desember 2026'}</strong>{' '}
+              <span className="inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+                Diperpanjang
+              </span>
+              . Dashboard mencakup{' '}
               <strong>{instansiStats.length} instansi pusat</strong> dengan formasi Informatika. Basis aktif:{' '}
               <strong>{BASIS_LABEL[basis]}</strong>.{' '}
               <button

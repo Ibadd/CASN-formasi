@@ -227,7 +227,7 @@ export function InstansiPage({
               </p>
               <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                 Basis aktif: <strong className="text-slate-700 dark:text-slate-200">{BASIS_LABEL[basis]}</strong> · Batas pendaftaran:{' '}
-                <strong className="text-slate-700 dark:text-slate-200">{meta.bkn?.batasPendaftaran || '21 Desember 2026'}</strong>.
+                <strong className="text-slate-700 dark:text-slate-200">{meta.bkn?.batasPendaftaran || '27 Desember 2026'}</strong>.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">

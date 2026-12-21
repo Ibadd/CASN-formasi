@@ -306,7 +306,7 @@ export const SCHED_PHASES: SchedPhase[] = [
 
 export const SCHED_ITEMS: SchedItem[] = [
   { no: 1, phase: 'adm', key: true, nama: 'Pengumuman Seleksi', start: '2026-11-25', end: '2026-12-09' },
-  { no: 2, phase: 'adm', key: true, nama: 'Pendaftaran Seleksi (SSCASN)', start: '2026-11-27', end: '2026-12-21' },
+  { no: 2, phase: 'adm', key: true, nama: 'Pendaftaran Seleksi (SSCASN)', start: '2026-11-27', end: '2026-12-27' },
   { no: 3, phase: 'adm', key: false, nama: 'Seleksi Administrasi', start: '2026-11-27', end: '2027-01-04' },
   { no: 4, phase: 'adm', key: true, nama: 'Pengumuman Hasil Seleksi Administrasi', start: '2027-01-05', end: '2027-01-08' },
   { no: 5, phase: 'adm', key: false, nama: 'Masa Sanggah Administrasi', start: '2027-01-09', end: '2027-01-11' },

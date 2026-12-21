@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   Building2,
   Calculator,
@@ -8,10 +8,14 @@ import {
   Info,
   LayoutDashboard,
   ListFilter,
+  Megaphone,
   Moon,
   Sun,
+  X,
 } from 'lucide-react';
 import type { BasisType, CpnsMeta, MenuId } from '../types';
+
+const EXT_NOTICE_STORAGE_KEY = 'cpns2026_notice_ext_20261227_dismissed';
 
 export interface NavItem {
   id: MenuId;
@@ -98,6 +102,22 @@ export function Shell({
 
   const currentNav = navItems.find((n) => n.id === activeMenu) ?? navItems[0];
   const isDark = theme === 'dark';
+  const [noticeDismissed, setNoticeDismissed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(EXT_NOTICE_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleDismissNotice = () => {
+    setNoticeDismissed(true);
+    try {
+      localStorage.setItem(EXT_NOTICE_STORAGE_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   return (
     <div className="min-h-dvh bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 lg:flex">
@@ -336,6 +356,44 @@ export function Shell({
 
         {/* Page Body */}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-24 sm:px-6 lg:pb-10">
+          {!noticeDismissed && (
+            <div
+              role="status"
+              className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/90 px-4 py-3 text-amber-950 shadow-2xs dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-100"
+            >
+              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+                <Megaphone className="h-4 w-4" />
+              </div>
+              <div className="min-w-0 flex-1 text-xs leading-relaxed sm:text-[13px]">
+                <span className="mr-1.5 inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white dark:bg-amber-600">
+                  Update BKN
+                </span>
+                <strong className="font-bold">Pendaftaran CPNS 2026 resmi diperpanjang</strong> dari{' '}
+                <span className="line-through opacity-70">21 Desember</span> menjadi{' '}
+                <strong className="font-extrabold">27 Desember 2026</strong>{' '}
+                <span className="text-amber-900/80 dark:text-amber-200/80">
+                  (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026).
+                </span>
+                {activeMenu !== 'jadwal' && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectMenu('jadwal')}
+                    className="ml-2 inline-flex items-center font-bold text-amber-800 underline decoration-amber-400 underline-offset-2 transition-colors hover:text-amber-950 dark:text-amber-300 dark:hover:text-amber-100"
+                  >
+                    Lihat Jadwal
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={handleDismissNotice}
+                aria-label="Tutup pengumuman perpanjangan pendaftaran"
+                className="rounded-lg p-1 text-amber-700/80 transition-colors hover:bg-amber-200/60 hover:text-amber-950 dark:text-amber-300/80 dark:hover:bg-amber-900/60 dark:hover:text-amber-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
           {children}
         </main>
 
