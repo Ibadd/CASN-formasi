@@ -12,6 +12,7 @@ import {
 } from '../lib/model';
 import type { SchedPhase } from '../types';
 import { SkbPill } from '../components/Badges';
+import { Segmented } from '../components/CorbelPrimitives';
 
 type SchedTab = 'utama' | 'semua' | SchedPhase['id'];
 
@@ -41,16 +42,18 @@ export function JadwalPage() {
   const phaseMap: Record<string, string> = {};
   for (const p of SCHED_PHASES) phaseMap[p.id] = p.nama;
 
+  const topTabValue: 'utama' | 'semua' = tab === 'semua' ? 'semua' : 'utama';
+
   return (
     <div className="space-y-6">
       {/* Live Status Card */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="cb-pane p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800/70">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-[var(--cb-up-soft)] px-3 py-1 text-xs font-bold text-[var(--cb-up)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--cb-up)]" />
             Status per {fmtDate(ref)}
           </div>
-          <span className="font-mono text-xs font-bold text-slate-600 dark:text-slate-400">
+          <span className="font-mono text-xs font-bold tabular-nums text-[var(--cb-muted)]">
             {doneCount}/{SCHED_ITEMS.length} tahap selesai ({Math.round(pct * 100)}%)
           </span>
         </div>
@@ -62,48 +65,48 @@ export function JadwalPage() {
               return (
                 <div
                   key={it.no}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50/70 px-4 py-3 ring-1 ring-emerald-200/80 dark:bg-emerald-950/40 dark:ring-emerald-800/60"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--cb-up-soft)] px-4 py-3 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--cb-up)_20%,transparent)]"
                 >
                   <div>
-                    <div className="text-sm font-extrabold text-emerald-950 dark:text-emerald-200">{it.nama}</div>
-                    <div className="text-xs text-emerald-800/80 dark:text-emerald-300/80">
+                    <div className="text-sm font-extrabold text-[var(--cb-text)]">{it.nama}</div>
+                    <div className="text-xs text-[var(--cb-muted)]">
                       {fmtDateRange(it.start, it.end)}
                     </div>
                   </div>
-                  <span className="rounded-lg bg-white px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 shadow-2xs dark:bg-emerald-950 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-800">
+                  <span className="rounded-full bg-[var(--cb-glass-3)] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[var(--cb-up)] shadow-[inset_0_0_0_1px_var(--cb-line)]">
                     {left === 0 ? 'Hari terakhir' : `Sisa ${left} hari`}
                   </span>
                 </div>
               );
             })
           ) : nextItem ? (
-            <div className="rounded-xl bg-blue-50/70 px-4 py-3 ring-1 ring-blue-200/80 dark:bg-blue-950/40 dark:ring-blue-800/60">
-              <div className="text-sm font-extrabold text-blue-950 dark:text-blue-200">
+            <div className="rounded-2xl bg-[var(--cb-primary-soft)] px-4 py-3">
+              <div className="text-sm font-extrabold text-[var(--cb-primary-ink)]">
                 Berikutnya: {nextItem.nama}
               </div>
-              <div className="mt-0.5 text-xs text-blue-800/80 dark:text-blue-300/80">
+              <div className="mt-0.5 text-xs text-[var(--cb-muted)]">
                 {fmtDateRange(nextItem.start, nextItem.end)} · Mulai {daysBetween(ref, parseIsoDay(nextItem.start))} hari
                 lagi
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <div className="cb-subcard flex items-center gap-2 px-4 py-3 text-sm font-bold text-[var(--cb-text)]">
+              <CheckCircle2 className="h-4 w-4 text-[var(--cb-up)]" />
               Seluruh rangkaian jadwal telah selesai (25 Nov 2026 – 27 Jun 2027).
             </div>
           )}
         </div>
 
-        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[var(--cb-well)]">
           <div
-            className="h-full origin-left rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-transform duration-300"
+            className="h-full origin-left rounded-full bg-gradient-to-r from-[var(--cb-primary)] to-[var(--cb-up)] transition-transform duration-300"
             style={{ transform: `scaleX(${Math.max(0.02, pct).toFixed(4)})` }}
           />
         </div>
       </section>
 
       {/* 5 Phase Cards */}
-      <section aria-label="Ringkasan fase seleksi" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+      <section aria-label="Ringkasan fase seleksi" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {SCHED_PHASES.map((ph, idx) => {
           const st = schedStatus(ph.start, ph.end, ref);
           const sel = tab === ph.id;
@@ -114,20 +117,20 @@ export function JadwalPage() {
               type="button"
               aria-pressed={sel}
               onClick={() => setTab(sel ? 'utama' : ph.id)}
-              className={`flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all ${
+              className={`cb-pane flex flex-col justify-between p-4 text-left transition-all ${
                 sel
-                  ? 'border-blue-500 bg-blue-50/70 ring-1 ring-blue-400 dark:border-blue-500 dark:bg-blue-950/50 dark:ring-blue-600'
-                  : 'border-slate-200/80 bg-white hover:border-blue-200 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700'
+                  ? '!bg-[var(--cb-primary-soft)] !shadow-[inset_0_0_0_1.5px_var(--cb-primary),var(--cb-shadow-lift)]'
+                  : 'hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--cb-rim),var(--cb-shadow-lift)]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
                   className={`flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
                     st === 'done'
-                      ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300'
+                      ? 'bg-[var(--cb-up-soft)] text-[var(--cb-up)]'
                       : st === 'active'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                        ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]'
+                        : 'bg-[var(--cb-well)] text-[var(--cb-muted)]'
                   }`}
                 >
                   {st === 'done' ? <Check className="h-3.5 w-3.5" /> : idx + 1}
@@ -135,19 +138,19 @@ export function JadwalPage() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                     st === 'active'
-                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                      ? 'bg-[var(--cb-up-soft)] text-[var(--cb-up)]'
                       : st === 'done'
-                        ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                        : 'bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
+                        ? 'bg-[var(--cb-well)] text-[var(--cb-muted)]'
+                        : 'bg-[var(--cb-warn-soft)] text-[var(--cb-warn)]'
                   }`}
                 >
                   {st === 'active' ? 'Berlangsung' : st === 'done' ? 'Selesai' : 'Akan datang'}
                 </span>
               </div>
               <div className="mt-3">
-                <div className="text-sm font-extrabold text-slate-900 dark:text-white">{ph.nama}</div>
-                <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{ph.rentang}</div>
-                <div className="mt-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400">{cnt} tahap</div>
+                <div className="text-sm font-extrabold text-[var(--cb-text)]">{ph.nama}</div>
+                <div className="mt-0.5 text-[11px] text-[var(--cb-muted)]">{ph.rentang}</div>
+                <div className="mt-1 text-[11px] font-semibold text-[var(--cb-primary-ink)]">{cnt} tahap</div>
               </div>
             </button>
           );
@@ -155,43 +158,37 @@ export function JadwalPage() {
       </section>
 
       {/* Timeline Card */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
-          <div className="flex items-center gap-2">
-            <CalendarClock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Linimasa Resmi CPNS 2026</h3>
+      <section className="cb-pane p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--cb-line)] pb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--cb-primary-soft)] text-[var(--cb-primary-ink)]">
+              <CalendarClock className="h-4 w-4" />
+            </span>
+            <div>
+              <h3 className="text-base font-extrabold text-[var(--cb-text)]">Linimasa Resmi CPNS 2026</h3>
+              {tab !== 'utama' && tab !== 'semua' && (
+                <p className="text-[11px] text-[var(--cb-primary-ink)]">
+                  Menampilkan fase: {phaseMap[tab]}
+                </p>
+              )}
+            </div>
           </div>
-          <div className="flex gap-1.5" role="tablist" aria-label="Filter tampilan jadwal">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'utama'}
-              onClick={() => setTab('utama')}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                tab === 'utama'
-                  ? 'bg-slate-900 text-white dark:bg-blue-600'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-              }`}
-            >
-              Tahap utama ({keyCount})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'semua'}
-              onClick={() => setTab('semua')}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                tab === 'semua'
-                  ? 'bg-slate-900 text-white dark:bg-blue-600'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-              }`}
-            >
-              Semua ({SCHED_ITEMS.length})
-            </button>
-          </div>
+
+          <Segmented
+            items={[
+              { id: 'utama', label: 'Tahap utama' },
+              { id: 'semua', label: 'Semua' },
+            ]}
+            counts={{ utama: keyCount, semua: SCHED_ITEMS.length }}
+            value={topTabValue}
+            onChange={(v) => setTab(v)}
+            label="Filter tampilan jadwal"
+            tabs
+            small
+          />
         </div>
 
-        <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="mt-4 divide-y divide-[var(--cb-line)]">
           {shown.map((it) => {
             const st = schedStatus(it.start, it.end, ref);
             let rel = '';
@@ -207,30 +204,32 @@ export function JadwalPage() {
               <div
                 key={it.no}
                 className={`flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center ${
-                  st === 'active' ? 'rounded-xl bg-emerald-50/50 px-3 dark:bg-emerald-950/30' : ''
+                  st === 'active'
+                    ? 'my-1 rounded-2xl bg-[var(--cb-up-soft)] px-3.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--cb-up)_18%,transparent)]'
+                    : ''
                 }`}
               >
                 <div className="flex items-start gap-3">
                   <span
                     className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
                       st === 'done'
-                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300'
+                        ? 'bg-[var(--cb-up-soft)] text-[var(--cb-up)]'
                         : st === 'active'
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                          ? 'bg-[var(--cb-up)] text-[#F4F8F7] dark:text-[#0F171C]'
+                          : 'bg-[var(--cb-well)] text-[var(--cb-muted)]'
                     }`}
                   >
                     {st === 'done' ? <Check className="h-3.5 w-3.5" /> : it.no}
                   </span>
                   <div>
-                    <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">
+                    <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-[var(--cb-text)]">
                       <span>{it.nama}</span>
                       {it.tag && <SkbPill tipe={it.tag} />}
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--cb-muted)]">
                       <span>{phaseMap[it.phase]}</span>
                       {rel && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1 font-semibold text-[var(--cb-up)]">
                           <Clock className="h-3 w-3" />
                           {rel}
                         </span>
@@ -240,16 +239,14 @@ export function JadwalPage() {
                 </div>
 
                 <div className="flex items-center justify-between gap-3 pl-9 sm:flex-col sm:items-end sm:gap-1 sm:pl-0">
-                  <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[var(--cb-text)]">
                     {fmtDateRange(it.start, it.end)}
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                       st === 'active'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
-                        : st === 'done'
-                          ? 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
-                          : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                        ? 'bg-[var(--cb-glass-3)] text-[var(--cb-up)]'
+                        : 'bg-[var(--cb-well)] text-[var(--cb-muted)]'
                     }`}
                   >
                     {st === 'active' ? 'Berlangsung' : st === 'done' ? 'Selesai' : 'Terjadwal'}
@@ -260,46 +257,47 @@ export function JadwalPage() {
           })}
         </div>
 
-        <p className="mt-4 border-t border-slate-100 pt-3 text-[11px] leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          Sumber: <strong>Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026</strong> (24 November 2026) tentang Jadwal
-          Seleksi Pengadaan CPNS T.A. 2026. Jadwal dapat berubah sesuai penyesuaian Panselnas/instansi.
+        <p className="mt-4 border-t border-[var(--cb-line)] pt-3 text-[11px] leading-relaxed text-[var(--cb-faint)]">
+          Sumber: <strong className="text-[var(--cb-muted)]">Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026</strong>{' '}
+          (24 November 2026) tentang Jadwal Seleksi Pengadaan CPNS T.A. 2026. Jadwal dapat berubah sesuai penyesuaian
+          Panselnas/instansi.
         </p>
       </section>
 
       {/* Panduan Ambang Batas SKD */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="text-sm font-extrabold text-slate-900 dark:text-white sm:text-base">
+      <section className="cb-pane p-5">
+        <h3 className="text-sm font-extrabold text-[var(--cb-text)] sm:text-base">
           Ringkasan Bobot Nilai Akhir: SKD (40%) + SKB (60%)
         </h3>
-        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+        <p className="mt-1 text-xs text-[var(--cb-muted)]">
           Peserta yang lulus ambang batas SKD (KepmenPANRB No. 674 Tahun 2026) dan masuk peringkat 3x jumlah kebutuhan
           berhak mengikuti SKB.
         </p>
-        <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="mt-3 overflow-x-auto rounded-2xl border border-[var(--cb-line)] bg-[var(--cb-glass-2)]">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+            <thead className="bg-[var(--cb-well)] text-[var(--cb-muted)]">
               <tr>
                 <th className="px-3.5 py-2.5 font-semibold">Komponen SKD (100 menit)</th>
                 <th className="px-3.5 py-2.5 text-right font-semibold">Jumlah Soal</th>
                 <th className="px-3.5 py-2.5 text-right font-semibold">Ambang Batas (Umum)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[var(--cb-line)]">
               {SKD_ROWS.map((row) => (
-                <tr key={row.nama}>
-                  <td className="px-3.5 py-2.5 font-medium text-slate-800 dark:text-slate-200">{row.nama}</td>
-                  <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-slate-700 dark:text-slate-300">
+                <tr key={row.nama} className="cb-row">
+                  <td className="px-3.5 py-2.5 font-medium text-[var(--cb-text)]">{row.nama}</td>
+                  <td className="px-3.5 py-2.5 text-right font-mono font-semibold tabular-nums text-[var(--cb-muted)]">
                     {row.soal}
                   </td>
-                  <td className="px-3.5 py-2.5 text-right font-mono font-bold text-rose-600 dark:text-rose-400">
+                  <td className="px-3.5 py-2.5 text-right font-mono font-bold tabular-nums text-[var(--cb-down)]">
                     {row.nab}
                   </td>
                 </tr>
               ))}
-              <tr className="bg-slate-50/80 font-bold dark:bg-slate-800/50">
-                <td className="px-3.5 py-2.5 text-slate-900 dark:text-white">Total SKD (40% nilai akhir)</td>
-                <td className="px-3.5 py-2.5 text-right font-mono text-slate-900 dark:text-white">110</td>
-                <td className="px-3.5 py-2.5 text-right font-mono text-slate-900 dark:text-white">Min. 311</td>
+              <tr className="bg-[var(--cb-well)] font-bold">
+                <td className="px-3.5 py-2.5 text-[var(--cb-text)]">Total SKD (40% nilai akhir)</td>
+                <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--cb-text)]">110</td>
+                <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--cb-text)]">Min. 311</td>
               </tr>
             </tbody>
           </table>

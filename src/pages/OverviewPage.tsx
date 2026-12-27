@@ -28,6 +28,9 @@ import {
 } from '../lib/model';
 import type { AnnotatedRow, BasisType, CpnsMeta, InstansiStat, MenuId, SkbType } from '../types';
 import { KategoriPill, RatioBadge, SkbPill, TIER_TEXT } from '../components/Badges';
+import { Count } from '../components/CorbelPrimitives';
+
+type TileTone = 'sky' | 'sage' | 'linen' | 'seafoam' | 'slate';
 
 export function OverviewPage({
   rows,
@@ -86,45 +89,82 @@ export function OverviewPage({
   const bkn = meta.bkn;
   const nas = bkn?.nasional;
 
-  const kpis = [
-    { label: 'Total formasi', value: fmtN(rows.length), sub: 'Bidang Informatika' },
-    { label: 'Total kursi TI', value: fmtN(totalSeats), sub: `${instCount} instansi pusat` },
-    { label: 'Rata-rata rasio', value: rows.length ? `~1:${fmt1(avgRatio)}` : '-', sub: BASIS_LABEL[basis] },
-    { label: 'Rata-rata peluang', value: rows.length ? `~${fmt1(avgProb)}%` : '-', sub: 'Estimasi indikatif' },
+  const kpis: {
+    label: string;
+    tone: TileTone;
+    numValue: number;
+    hasValue: boolean;
+    format: (n: number) => string;
+    sub: string;
+  }[] = [
+    {
+      label: 'Total formasi',
+      tone: 'sky',
+      numValue: rows.length,
+      hasValue: true,
+      format: (n) => fmtN(Math.round(n)),
+      sub: 'Bidang Informatika',
+    },
+    {
+      label: 'Total kursi TI',
+      tone: 'sage',
+      numValue: totalSeats,
+      hasValue: true,
+      format: (n) => fmtN(Math.round(n)),
+      sub: `${instCount} instansi pusat`,
+    },
+    {
+      label: 'Rata-rata rasio',
+      tone: 'linen',
+      numValue: avgRatio,
+      hasValue: rows.length > 0,
+      format: (n) => `~1:${fmt1(n)}`,
+      sub: BASIS_LABEL[basis],
+    },
+    {
+      label: 'Rata-rata peluang',
+      tone: 'seafoam',
+      numValue: avgProb,
+      hasValue: rows.length > 0,
+      format: (n) => `~${fmt1(n)}%`,
+      sub: 'Estimasi indikatif',
+    },
     {
       label: 'Berdata aktual',
-      value: `${fmtN(aktualCount)}`,
+      tone: 'slate',
+      numValue: aktualCount,
+      hasValue: true,
+      format: (n) => fmtN(Math.round(n)),
       sub: `${fmt1(aktualPct)}% override manual`,
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Source Banner */}
-      <div className="rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50 via-indigo-50/60 to-white p-4 shadow-2xs dark:border-blue-900/60 dark:from-blue-950/60 dark:via-slate-900 dark:to-slate-900 sm:p-5">
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+      {/* Corbel Callout Hero Banner (Deep Calm Ocean) */}
+      <section className="cb-callout p-5 sm:p-6">
+        <div className="flex items-start gap-3.5">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/14 text-[#F3F7F8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]">
             <Info className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-slate-900 dark:text-white">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm font-bold text-[#F3F7F8] sm:text-[15px]">
               <span>Statistik Pelamar BKN per {bkn?.labelTanggal || '11 Des 2026'}</span>
-              <span className="rounded-full bg-white px-2 py-0.5 font-mono text-xs font-semibold text-blue-700 ring-1 ring-blue-200 dark:bg-blue-950/80 dark:text-blue-300 dark:ring-blue-800/80">
+              <span className="rounded-full bg-white/14 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#E8F4FA] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]">
                 {fmtN(nas?.total_pelamar || 0)} pelamar / {fmtN(nas?.total_submit || 0)} submit
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              Pendaftaran dibuka s.d. <strong>{bkn?.batasPendaftaran || '27 Desember 2026'}</strong>{' '}
-              <span className="inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#D8E7EF] sm:text-[13px]">
+              Pendaftaran dibuka s.d. <strong className="text-white">{bkn?.batasPendaftaran || '27 Desember 2026'}</strong>{' '}
+              <span className="inline-flex items-center rounded-full bg-[#EFE7CB]/22 px-2 py-0.5 text-[10px] font-bold text-[#F7E8B6] ring-1 ring-[#F7E8B6]/30">
                 Diperpanjang
               </span>
-              . Dashboard mencakup{' '}
-              <strong>{instansiStats.length} instansi pusat</strong> dengan formasi Informatika. Basis aktif:{' '}
-              <strong>{BASIS_LABEL[basis]}</strong>.{' '}
+              . Dashboard mencakup <strong className="text-white">{instansiStats.length} instansi pusat</strong> dengan
+              formasi Informatika. Basis aktif: <strong className="text-white">{BASIS_LABEL[basis]}</strong>.{' '}
               <button
                 type="button"
                 onClick={onOpenFormula}
-                className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 align-baseline text-[11px] font-semibold text-blue-700 ring-1 ring-blue-200/80 transition-colors hover:bg-blue-100/70 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-800/80 dark:hover:bg-blue-900/60"
+                className="ml-0.5 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 align-baseline text-[11px] font-semibold text-[#F3F7F8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)] transition-colors hover:bg-white/24"
               >
                 <Info className="h-3 w-3" />
                 Aktual vs Estimasi?
@@ -132,24 +172,31 @@ export function OverviewPage({
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* KPI Grid */}
+      {/* Corbel Soft Pastel / Tinted Glass KPI Tiles */}
       <section aria-label="Ringkasan statistik" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {kpis.map((item, idx) => (
-          <m.div
+          <m.article
             key={item.label}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
+            whileHover={{ y: -3, transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } }}
+            transition={{ duration: 0.32, delay: idx * 0.045, ease: [0.22, 1, 0.36, 1] }}
+            className={`cb-tile cb-tile-${item.tone} flex flex-col justify-between p-4 sm:px-5 sm:py-4`}
           >
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{item.label}</div>
-            <div className="mt-1.5 font-mono text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
-              {item.value}
+            <div className="text-xs font-semibold text-[var(--cb-muted)]">{item.label}</div>
+            <div className="mt-2 font-mono text-2xl font-extrabold tracking-tight tabular-nums text-[var(--cb-text)] sm:text-[26px]">
+              {item.hasValue ? (
+                <Count value={item.numValue} format={item.format} duration={0.85} delay={0.08 + idx * 0.04} />
+              ) : (
+                '-'
+              )}
             </div>
-            <div className="mt-1 truncate text-[11px] text-slate-500 dark:text-slate-400">{item.sub}</div>
-          </m.div>
+            <div className="mt-2 truncate border-t border-dashed border-[var(--cb-line-2)] pt-2 text-[11px] font-medium text-[var(--cb-muted)]">
+              {item.sub}
+            </div>
+          </m.article>
         ))}
       </section>
 
@@ -157,25 +204,25 @@ export function OverviewPage({
       <section aria-label="Peluang terbaik">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--cb-primary)]">
               <Sparkles className="h-3.5 w-3.5" />
               Rekomendasi Cepat
             </div>
-            <h3 className="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white sm:text-lg">
+            <h3 className="mt-0.5 text-base font-extrabold text-[var(--cb-text)] sm:text-lg">
               4 Peluang Terbaik Lintas Instansi
             </h3>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('formasi')}
-            className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            className="cb-btn cb-btn-sm"
           >
             Lihat semua {fmtN(rows.length)} formasi
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
           {topPicks.map((r, idx) => {
             const tier = ratioTier(r._c.ratio);
             return (
@@ -185,26 +232,27 @@ export function OverviewPage({
                 onClick={() => onOpenDetail(r.id)}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.26, delay: 0.08 + idx * 0.045, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 text-left shadow-2xs transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
+                whileHover={{ y: -3, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
+                transition={{ duration: 0.28, delay: 0.06 + idx * 0.045, ease: [0.22, 1, 0.36, 1] }}
+                className="cb-pane group flex flex-col justify-between p-4 text-left transition-shadow hover:shadow-[inset_0_0_0_1px_var(--cb-rim),var(--cb-shadow-lift)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="rounded-full bg-[var(--cb-well)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[var(--cb-muted)]">
                       #{idx + 1} Peluang
                     </span>
-                    <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-blue-600 opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100 dark:text-blue-400">
+                    <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[var(--cb-primary-ink)] opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100">
                       Detail <ArrowRight className="h-3 w-3" />
                     </span>
                   </div>
-                  <div className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-slate-900 group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">
+                  <div className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-[var(--cb-text)] group-hover:text-[var(--cb-primary-ink)]">
                     {r.jabatan}
                   </div>
-                  <div className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">
+                  <div className="mt-1 truncate text-xs text-[var(--cb-muted)]">
                     {shortInst(r.instansi)}
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="rounded-full bg-[var(--cb-well)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--cb-text)]">
                       {r.kebutuhan} kursi
                     </span>
                     <KategoriPill kategori={r.kategori} />
@@ -212,9 +260,9 @@ export function OverviewPage({
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--cb-line)] pt-3">
                   <RatioBadge ratio={r._c.ratio} />
-                  <span className={`font-mono text-base font-extrabold ${TIER_TEXT[tier]}`}>
+                  <span className={`font-mono text-base font-extrabold tabular-nums ${TIER_TEXT[tier]}`}>
                     {probTxt(r._c.prob)}
                   </span>
                 </div>
@@ -227,21 +275,21 @@ export function OverviewPage({
       {/* Two Summary Widgets */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Status Jadwal Hari Ini */}
-        <section className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="cb-pane flex flex-col justify-between p-5">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--cb-up-soft)] text-[var(--cb-up)]">
                   <CalendarClock className="h-4 w-4" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">Status Jadwal Hari Ini</h3>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <h3 className="text-sm font-extrabold text-[var(--cb-text)]">Status Jadwal Hari Ini</h3>
+                  <p className="text-[11px] text-[var(--cb-muted)]">
                     Per {fmtDate(ref)} · Surat Kepala BKN No. 7758/2026
                   </p>
                 </div>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <span className="rounded-full bg-[var(--cb-well)] px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[var(--cb-muted)]">
                 {doneCount}/{SCHED_ITEMS.length} selesai
               </span>
             </div>
@@ -253,50 +301,50 @@ export function OverviewPage({
                   return (
                     <div
                       key={it.no}
-                      className="flex items-center justify-between gap-3 rounded-xl bg-emerald-50/70 px-3.5 py-2.5 ring-1 ring-emerald-200/70 dark:bg-emerald-950/40 dark:ring-emerald-800/60"
+                      className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--cb-up-soft)] px-3.5 py-2.5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--cb-up)_18%,transparent)]"
                     >
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-bold text-emerald-950 dark:text-emerald-200">
+                        <div className="truncate text-xs font-bold text-[var(--cb-text)]">
                           {it.nama}
                         </div>
-                        <div className="text-[11px] text-emerald-800/80 dark:text-emerald-300/80">
+                        <div className="text-[11px] text-[var(--cb-muted)]">
                           {fmtDateRange(it.start, it.end)}
                         </div>
                       </div>
-                      <span className="shrink-0 rounded-lg bg-white px-2 py-1 font-mono text-[11px] font-bold text-emerald-700 shadow-2xs dark:bg-emerald-950 dark:text-emerald-300 dark:ring-1 dark:ring-emerald-800">
+                      <span className="shrink-0 rounded-full bg-[var(--cb-glass-3)] px-2.5 py-1 font-mono text-[11px] font-bold tabular-nums text-[var(--cb-up)] shadow-[inset_0_0_0_1px_var(--cb-line)]">
                         {left === 0 ? 'Hari terakhir' : `Sisa ${left} hari`}
                       </span>
                     </div>
                   );
                 })
               ) : nextItem ? (
-                <div className="rounded-xl bg-blue-50/70 px-3.5 py-2.5 ring-1 ring-blue-200/70 dark:bg-blue-950/40 dark:ring-blue-800/60">
-                  <div className="text-xs font-bold text-blue-950 dark:text-blue-200">
+                <div className="rounded-2xl bg-[var(--cb-primary-soft)] px-3.5 py-2.5">
+                  <div className="text-xs font-bold text-[var(--cb-primary-ink)]">
                     Berikutnya: {nextItem.nama}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-blue-800/80 dark:text-blue-300/80">
+                  <div className="mt-0.5 text-[11px] text-[var(--cb-muted)]">
                     {fmtDateRange(nextItem.start, nextItem.end)} · Mulai {daysBetween(ref, parseIsoDay(nextItem.start))}{' '}
                     hari lagi
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <div className="cb-subcard flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--cb-text)]">
+                  <CheckCircle2 className="h-4 w-4 text-[var(--cb-up)]" />
                   Seluruh rangkaian jadwal telah selesai.
                 </div>
               )}
             </div>
 
             <div className="mt-4">
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--cb-well)]">
                 <div
-                  className="h-full origin-left rounded-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-transform duration-300"
+                  className="h-full origin-left rounded-full bg-gradient-to-r from-[var(--cb-primary)] to-[var(--cb-up)] transition-transform duration-300"
                   style={{ transform: `scaleX(${Math.max(0.02, schedPct).toFixed(4)})` }}
                 />
               </div>
-              <div className="mt-1.5 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="mt-1.5 flex justify-between text-[11px] text-[var(--cb-faint)]">
                 <span>25 Nov 2026</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                <span className="font-semibold tabular-nums text-[var(--cb-text)]">
                   {Math.round(schedPct * 100)}% berjalan
                 </span>
                 <span>27 Jun 2027</span>
@@ -307,7 +355,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={() => onNavigate('jadwal')}
-            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="cb-btn mt-4 w-full"
           >
             Buka Linimasa Lengkap (26 Tahap)
             <ArrowRight className="h-3.5 w-3.5" />
@@ -315,15 +363,15 @@ export function OverviewPage({
         </section>
 
         {/* Ringkasan Tipe SKB & Pintasan Peta */}
-        <section className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="cb-pane flex flex-col justify-between p-5">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[var(--cb-mix-soft)] text-[var(--cb-mix)]">
                 <Layers className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">Filter Cepat Tipe Tes SKB</h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <h3 className="text-sm font-extrabold text-[var(--cb-text)]">Filter Cepat Tipe Tes SKB</h3>
+                <p className="text-[11px] text-[var(--cb-muted)]">
                   Pilih tipe SKB untuk langsung menyaring daftar formasi
                 </p>
               </div>
@@ -333,34 +381,34 @@ export function OverviewPage({
               <button
                 type="button"
                 onClick={() => onJumpToSkb('cat')}
-                className="group rounded-xl border border-sky-200/80 bg-sky-50/60 p-3.5 text-left transition-all hover:border-sky-300 hover:bg-sky-50 dark:border-sky-900/70 dark:bg-sky-950/35 dark:hover:border-sky-700 dark:hover:bg-sky-950/60"
+                className="group rounded-2xl bg-[var(--cb-info-soft)] p-3.5 text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--cb-info)_20%,transparent)] transition-all hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between">
                   <SkbPill tipe="cat" />
-                  <ArrowRight className="h-3.5 w-3.5 text-sky-600 transition-transform group-hover:translate-x-0.5 dark:text-sky-400" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[var(--cb-info)] transition-transform group-hover:translate-x-0.5" />
                 </div>
-                <div className="mt-2.5 font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                <div className="mt-2.5 font-mono text-xl font-extrabold tabular-nums text-[var(--cb-text)]">
                   {fmtN(catCount)}
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-300">
-                  formasi · <strong>{fmtN(catSeats)}</strong> kursi (100% CAT BKN)
+                <div className="text-[11px] text-[var(--cb-muted)]">
+                  formasi · <strong className="text-[var(--cb-text)]">{fmtN(catSeats)}</strong> kursi (100% CAT BKN)
                 </div>
               </button>
 
               <button
                 type="button"
                 onClick={() => onJumpToSkb('mix')}
-                className="group rounded-xl border border-violet-200/80 bg-violet-50/60 p-3.5 text-left transition-all hover:border-violet-300 hover:bg-violet-50 dark:border-violet-900/70 dark:bg-violet-950/35 dark:hover:border-violet-700 dark:hover:bg-violet-950/60"
+                className="group rounded-2xl bg-[var(--cb-mix-soft)] p-3.5 text-left shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--cb-mix)_20%,transparent)] transition-all hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between">
                   <SkbPill tipe="mix" />
-                  <ArrowRight className="h-3.5 w-3.5 text-violet-600 transition-transform group-hover:translate-x-0.5 dark:text-violet-400" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[var(--cb-mix)] transition-transform group-hover:translate-x-0.5" />
                 </div>
-                <div className="mt-2.5 font-mono text-xl font-extrabold text-slate-900 dark:text-white">
+                <div className="mt-2.5 font-mono text-xl font-extrabold tabular-nums text-[var(--cb-text)]">
                   {fmtN(mixCount)}
                 </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-300">
-                  formasi · <strong>{fmtN(mixSeats)}</strong> kursi (CAT + Non-CAT)
+                <div className="text-[11px] text-[var(--cb-muted)]">
+                  formasi · <strong className="text-[var(--cb-text)]">{fmtN(mixSeats)}</strong> kursi (CAT + Non-CAT)
                 </div>
               </button>
             </div>
@@ -370,17 +418,17 @@ export function OverviewPage({
             <button
               type="button"
               onClick={() => onNavigate('instansi')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="cb-btn w-full"
             >
-              <Building2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <Building2 className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
               Peta 19 Instansi
             </button>
             <button
               type="button"
               onClick={() => onNavigate('bandingkan')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="cb-btn w-full"
             >
-              <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <TrendingUp className="h-3.5 w-3.5 text-[var(--cb-up)]" />
               Bandingkan Formasi
             </button>
           </div>

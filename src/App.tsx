@@ -120,17 +120,26 @@ export default function App() {
   }, []);
 
   // Apply theme class & meta theme-color
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+  const applyThemeToDom = useCallback((next: 'light' | 'dark') => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', next === 'dark');
+    root.style.colorScheme = next;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#020617' : '#0f1c3f');
-  }, [theme]);
+    if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0D1317' : '#E8EEEB');
+  }, []);
 
-  const handleToggleTheme = useCallback(() => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    lsSet('cpns_theme', next);
-  }, [theme]);
+  useEffect(() => {
+    applyThemeToDom(theme);
+  }, [theme, applyThemeToDom]);
+
+  const handleChangeTheme = useCallback(
+    (next: 'light' | 'dark') => {
+      applyThemeToDom(next);
+      setTheme(next);
+      lsSet('cpns_theme', next);
+    },
+    [applyThemeToDom],
+  );
 
   // Hash navigation sync
   useEffect(() => {
@@ -360,11 +369,11 @@ export default function App() {
 
   if (loadError) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-slate-50 p-6 dark:bg-slate-950">
-        <div className="max-w-md rounded-2xl border border-rose-200 bg-white p-6 text-center shadow-sm dark:border-rose-900 dark:bg-slate-900">
-          <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
-          <h1 className="mt-3 text-base font-extrabold text-slate-900 dark:text-white">Gagal Memuat Data Formasi</h1>
-          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{loadError}</p>
+      <div className="flex min-h-dvh items-center justify-center bg-[var(--cb-bg)] p-6 text-[var(--cb-text)]">
+        <div className="cb-pane max-w-md p-6 text-center">
+          <AlertCircle className="mx-auto h-10 w-10 text-[var(--cb-down)]" />
+          <h1 className="mt-3 text-base font-extrabold text-[var(--cb-text)]">Gagal Memuat Data Formasi</h1>
+          <p className="mt-1 text-xs text-[var(--cb-muted)]">{loadError}</p>
         </div>
       </div>
     );
@@ -372,8 +381,8 @@ export default function App() {
 
   if (!dataset) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-slate-50 p-6 text-slate-600 dark:bg-slate-950 dark:text-slate-300">
-        <Loader2 className="h-7 w-7 animate-spin text-blue-600 dark:text-blue-400" />
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-[var(--cb-bg)] p-6 text-[var(--cb-muted)]">
+        <Loader2 className="h-7 w-7 animate-spin text-[var(--cb-primary)]" />
         <p className="text-sm font-semibold">Memuat 1.095 formasi CPNS Informatika 2026…</p>
       </div>
     );
@@ -390,7 +399,7 @@ export default function App() {
           basis={basis}
           onChangeBasis={handleChangeBasis}
           theme={theme}
-          onToggleTheme={handleToggleTheme}
+          onChangeTheme={handleChangeTheme}
           onOpenFormula={() => setFormulaOpen(true)}
           meta={dataset.meta}
           favCount={favRows.length}

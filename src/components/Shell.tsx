@@ -9,13 +9,18 @@ import {
   LayoutDashboard,
   ListFilter,
   Megaphone,
-  Moon,
-  Sun,
   X,
 } from 'lucide-react';
 import type { BasisType, CpnsMeta, MenuId } from '../types';
+import { Segmented } from './CorbelPrimitives';
+import { ThemeRevealToggle } from './ThemeRevealToggle';
 
 const EXT_NOTICE_STORAGE_KEY = 'cpns2026_notice_ext_20261227_dismissed';
+
+const BASIS_ITEMS: { id: BasisType; label: string }[] = [
+  { id: 'pelamar', label: 'Pelamar' },
+  { id: 'submit', label: 'Submit' },
+];
 
 export interface NavItem {
   id: MenuId;
@@ -32,7 +37,7 @@ export function Shell({
   basis,
   onChangeBasis,
   theme,
-  onToggleTheme,
+  onChangeTheme,
   onOpenFormula,
   meta,
   favCount,
@@ -45,7 +50,7 @@ export function Shell({
   basis: BasisType;
   onChangeBasis: (b: BasisType) => void;
   theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  onChangeTheme: (next: 'light' | 'dark') => void;
   onOpenFormula: () => void;
   meta: CpnsMeta;
   favCount: number;
@@ -101,7 +106,6 @@ export function Shell({
   ];
 
   const currentNav = navItems.find((n) => n.id === activeMenu) ?? navItems[0];
-  const isDark = theme === 'dark';
   const [noticeDismissed, setNoticeDismissed] = useState<boolean>(() => {
     try {
       return localStorage.getItem(EXT_NOTICE_STORAGE_KEY) === '1';
@@ -120,40 +124,36 @@ export function Shell({
   };
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 lg:flex">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-72 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-slate-200/80 lg:bg-white dark:lg:border-slate-800 dark:lg:bg-slate-900">
+    <div className="relative min-h-dvh text-[var(--cb-text)] lg:flex">
+      {/* Ambient Corbel Mesh Layer */}
+      <div className="cb-mesh" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+
+      {/* Desktop Frosted Glass Sidebar */}
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-72 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-[var(--cb-line)] lg:bg-[var(--cb-glass)] lg:backdrop-blur-xl">
         <div className="px-5 pt-6 pb-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold tracking-wide text-blue-700 ring-1 ring-blue-200/70 dark:bg-blue-950/70 dark:text-blue-300 dark:ring-blue-800/70">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-              SSCASN & BKN 2026
-            </div>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-              title={isDark ? 'Mode terang' : 'Mode gelap'}
-              className="rounded-xl border border-slate-200 bg-slate-50 p-1.5 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700"
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cb-primary-soft)] px-2.5 py-1 text-[11px] font-bold tracking-wide text-[var(--cb-primary-ink)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--cb-primary)]" />
+            SSCASN &amp; BKN 2026
           </div>
           <div className="mt-3 flex items-center gap-2.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--cb-ocean)] text-[#F3F7F8] shadow-sm">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
-                CPNS <span className="text-blue-600 dark:text-blue-400">Informatika</span>
+              <h1 className="text-base font-extrabold tracking-tight text-[var(--cb-text)]">
+                CPNS <span className="text-[var(--cb-primary)]">Informatika</span>
               </h1>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Peta Peluang 2026</p>
+              <p className="text-[11px] font-medium text-[var(--cb-muted)]">Peta Peluang 2026</p>
             </div>
           </div>
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 space-y-1 px-3 py-2" aria-label="Menu utama">
+        <nav className="flex-1 space-y-1.5 px-3 py-2" aria-label="Menu utama">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = item.id === activeMenu;
@@ -163,17 +163,17 @@ export function Shell({
                 type="button"
                 onClick={() => onSelectMenu(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`group flex w-full items-start gap-3 rounded-xl px-3.5 py-2.5 text-left transition-all duration-150 ${
+                className={`group flex w-full items-start gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-all duration-150 ${
                   active
-                    ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                    ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)] shadow-[0_10px_22px_-12px_rgba(22,36,45,0.45)]'
+                    : 'text-[var(--cb-text)] hover:bg-[var(--cb-well)]'
                 }`}
               >
                 <Icon
                   className={`mt-0.5 h-4 w-4 shrink-0 transition-colors ${
                     active
-                      ? 'text-white'
-                      : 'text-slate-400 group-hover:text-slate-700 dark:text-slate-500 dark:group-hover:text-slate-200'
+                      ? 'text-[var(--cb-on-pill)]'
+                      : 'text-[var(--cb-faint)] group-hover:text-[var(--cb-text)]'
                   }`}
                 />
                 <div className="min-w-0 flex-1">
@@ -183,8 +183,8 @@ export function Shell({
                       <span
                         className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                           active
-                            ? 'bg-white/20 text-white'
-                            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                            ? 'bg-white/20 text-[var(--cb-on-pill)] dark:bg-black/15'
+                            : 'bg-[var(--cb-well)] text-[var(--cb-muted)]'
                         }`}
                       >
                         {item.badge}
@@ -193,7 +193,7 @@ export function Shell({
                   </div>
                   <p
                     className={`truncate text-[11px] ${
-                      active ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'
+                      active ? 'opacity-78' : 'text-[var(--cb-muted)]'
                     }`}
                   >
                     {item.desc}
@@ -205,10 +205,10 @@ export function Shell({
         </nav>
 
         {/* Sidebar Basis Rasio Switcher */}
-        <div className="border-t border-slate-100 p-4 dark:border-slate-800">
-          <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200/70 dark:bg-slate-800/70 dark:ring-slate-700/70">
+        <div className="border-t border-[var(--cb-line)] p-4">
+          <div className="cb-subcard p-3">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--cb-muted)]">
                 Basis Rasio BKN
               </span>
               <button
@@ -216,43 +216,22 @@ export function Shell({
                 onClick={onOpenFormula}
                 aria-label="Info data aktual vs estimasi dan cara hitung"
                 title="Aktual vs Estimasi & Cara Hitung"
-                className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-blue-600 transition-colors hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/60"
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-[var(--cb-primary-ink)] transition-colors hover:bg-[var(--cb-primary-soft)]"
               >
                 <Info className="h-3.5 w-3.5" />
                 Info Data
               </button>
             </div>
-            <div
-              className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-slate-200/70 p-1 dark:bg-slate-900"
-              role="group"
-              aria-label="Pilih basis rasio"
-            >
-              <button
-                type="button"
-                aria-pressed={basis === 'pelamar'}
-                onClick={() => onChangeBasis('pelamar')}
-                className={`rounded-md px-2 py-1.5 text-xs font-semibold transition-all ${
-                  basis === 'pelamar'
-                    ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-700 dark:text-white'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                }`}
-              >
-                Pelamar
-              </button>
-              <button
-                type="button"
-                aria-pressed={basis === 'submit'}
-                onClick={() => onChangeBasis('submit')}
-                className={`rounded-md px-2 py-1.5 text-xs font-semibold transition-all ${
-                  basis === 'submit'
-                    ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-700 dark:text-white'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                }`}
-              >
-                Submit
-              </button>
+            <div className="mt-2.5">
+              <Segmented
+                items={BASIS_ITEMS}
+                value={basis}
+                onChange={onChangeBasis}
+                label="Pilih basis rasio BKN"
+                fullWidth
+              />
             </div>
-            <p className="mt-2 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+            <p className="mt-2.5 text-[11px] leading-snug text-[var(--cb-faint)]">
               Snapshot BKN {meta.bkn?.labelTanggal || '11 Des 2026'} · SSCASN 9 Des 2026.
             </p>
           </div>
@@ -261,82 +240,48 @@ export function Shell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+        {/* Sticky Glass Top Bar */}
+        <header className="sticky top-0 z-30 border-b border-[var(--cb-line)] bg-[var(--cb-glass-2)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
             <div className="min-w-0">
               <div className="flex items-center gap-2 lg:hidden">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--cb-ocean)] text-[#F3F7F8]">
                   <Compass className="h-4 w-4" />
                 </span>
-                <span className="truncate text-sm font-extrabold text-slate-900 dark:text-white">
-                  CPNS <span className="text-blue-600 dark:text-blue-400">Informatika</span>
+                <span className="truncate text-sm font-extrabold text-[var(--cb-text)]">
+                  CPNS <span className="text-[var(--cb-primary)]">Informatika</span>
                 </span>
               </div>
               <div className="hidden lg:block">
-                <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+                <h2 className="text-lg font-extrabold tracking-tight text-[var(--cb-text)]">
                   {currentNav.label}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{currentNav.desc}</p>
+                <p className="text-xs text-[var(--cb-muted)]">{currentNav.desc}</p>
               </div>
             </div>
 
             {/* Right Controls */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <div
-                className="flex items-center rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800 lg:hidden"
-                role="group"
-                aria-label="Basis rasio"
-              >
-                <button
-                  type="button"
-                  aria-pressed={basis === 'pelamar'}
-                  onClick={() => onChangeBasis('pelamar')}
-                  className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-all ${
-                    basis === 'pelamar'
-                      ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-700 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400'
-                  }`}
-                >
-                  Pelamar
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={basis === 'submit'}
-                  onClick={() => onChangeBasis('submit')}
-                  className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-all ${
-                    basis === 'submit'
-                      ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-700 dark:text-white'
-                      : 'text-slate-600 dark:text-slate-400'
-                  }`}
-                >
-                  Submit
-                </button>
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <div className="shrink-0 lg:hidden">
+                <Segmented
+                  items={BASIS_ITEMS}
+                  value={basis}
+                  onChange={onChangeBasis}
+                  label="Basis rasio"
+                  small
+                />
               </div>
 
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-                aria-pressed={isDark}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-              >
-                {isDark ? (
-                  <Sun className="h-3.5 w-3.5 text-amber-400" />
-                ) : (
-                  <Moon className="h-3.5 w-3.5 text-slate-600" />
-                )}
-                <span className="hidden sm:inline">{isDark ? 'Terang' : 'Gelap'}</span>
-              </button>
+              <ThemeRevealToggle theme={theme} onThemeChange={onChangeTheme} />
 
               <button
                 type="button"
                 onClick={onOpenFormula}
                 aria-label="Info data aktual vs estimasi dan cara hitung"
                 title="Aktual vs Estimasi & Cara Hitung"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="cb-btn cb-btn-sm !w-9 !px-0 sm:!w-auto sm:!px-3"
               >
-                <Info className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                <Info className="h-3.5 w-3.5 text-[var(--cb-primary)]" />
                 <span className="hidden sm:inline">Info Data</span>
               </button>
 
@@ -344,7 +289,7 @@ export function Shell({
                 <button
                   type="button"
                   onClick={() => onSelectMenu('bandingkan')}
-                  className="hidden items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 sm:inline-flex"
+                  className="cb-btn-ink cb-btn-sm hidden sm:inline-flex"
                 >
                   <Columns2 className="h-3.5 w-3.5" />
                   Bandingkan ({cmpCount})
@@ -357,28 +302,25 @@ export function Shell({
         {/* Page Body */}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-24 sm:px-6 lg:pb-10">
           {!noticeDismissed && (
-            <div
-              role="status"
-              className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/90 px-4 py-3 text-amber-950 shadow-2xs dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-100"
-            >
-              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+            <div role="status" className="cb-notice-amber mb-5 flex items-start gap-3 px-4 py-3">
+              <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[var(--cb-warn-soft)] text-[var(--cb-warn)]">
                 <Megaphone className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1 text-xs leading-relaxed sm:text-[13px]">
-                <span className="mr-1.5 inline-flex items-center rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white dark:bg-amber-600">
+                <span className="mr-1.5 inline-flex items-center rounded-full bg-[var(--cb-warn)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#FBFDFC] dark:text-[#0F171C]">
                   Update BKN
                 </span>
                 <strong className="font-bold">Pendaftaran CPNS 2026 resmi diperpanjang</strong> dari{' '}
-                <span className="line-through opacity-70">21 Desember</span> menjadi{' '}
+                <span className="line-through opacity-65">21 Desember</span> menjadi{' '}
                 <strong className="font-extrabold">27 Desember 2026</strong>{' '}
-                <span className="text-amber-900/80 dark:text-amber-200/80">
+                <span className="text-[var(--cb-muted)]">
                   (Surat Kepala BKN No. 9002/B-KS.04.01/SD/K/2026).
                 </span>
                 {activeMenu !== 'jadwal' && (
                   <button
                     type="button"
                     onClick={() => onSelectMenu('jadwal')}
-                    className="ml-2 inline-flex items-center font-bold text-amber-800 underline decoration-amber-400 underline-offset-2 transition-colors hover:text-amber-950 dark:text-amber-300 dark:hover:text-amber-100"
+                    className="ml-2 inline-flex items-center font-bold text-[var(--cb-warn)] underline decoration-current/45 underline-offset-2 transition-opacity hover:opacity-80"
                   >
                     Lihat Jadwal
                   </button>
@@ -388,7 +330,7 @@ export function Shell({
                 type="button"
                 onClick={handleDismissNotice}
                 aria-label="Tutup pengumuman perpanjangan pendaftaran"
-                className="rounded-lg p-1 text-amber-700/80 transition-colors hover:bg-amber-200/60 hover:text-amber-950 dark:text-amber-300/80 dark:hover:bg-amber-900/60 dark:hover:text-amber-100"
+                className="rounded-full p-1 text-[var(--cb-muted)] transition-colors hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -398,18 +340,18 @@ export function Shell({
         </main>
 
         {/* Footer */}
-        <footer className="hidden border-t border-slate-200/70 bg-white/60 px-6 py-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 lg:block">
-          Data: SSCASN BKN (formasi) & statistik pelamar resmi BKN per instansi. Rasio per formasi bersifat estimasi
-          indikatif; favorit & pelamar aktual tersimpan lokal di browser Anda.
+        <footer className="hidden border-t border-[var(--cb-line)] bg-[var(--cb-glass)] px-6 py-4 text-center text-xs text-[var(--cb-faint)] backdrop-blur-md lg:block">
+          Data: SSCASN BKN (formasi) &amp; statistik pelamar resmi BKN per instansi. Rasio per formasi bersifat
+          estimasi indikatif; favorit &amp; pelamar aktual tersimpan lokal di browser Anda.
         </footer>
       </div>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Bottom Glass Navigation */}
       <nav
         aria-label="Navigasi bawah"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md pb-safe dark:border-slate-800 dark:bg-slate-900/95 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--cb-line)] bg-[var(--cb-glass-3)]/92 backdrop-blur-xl pb-safe dark:bg-[var(--cb-float)]/94 lg:hidden"
       >
-        <div className="grid grid-cols-6 px-1 pt-1.5">
+        <div className="grid grid-cols-6 px-1.5 pt-1.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = item.id === activeMenu;
@@ -419,22 +361,22 @@ export function Shell({
                 type="button"
                 onClick={() => onSelectMenu(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold transition-colors ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-semibold transition-colors ${
                   active
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                    ? 'text-[var(--cb-text)]'
+                    : 'text-[var(--cb-muted)] hover:text-[var(--cb-text)]'
                 }`}
               >
                 <span
                   className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
-                    active ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400' : ''
+                    active ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : ''
                   }`}
                 >
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="truncate">{item.shortLabel}</span>
                 {item.id === 'bandingkan' && cmpCount > 0 && (
-                  <span className="absolute top-1 right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 font-mono text-[9px] font-bold text-white">
+                  <span className="absolute top-0.5 right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--cb-primary)] px-1 font-mono text-[9px] font-bold text-[#F4F8F7] dark:text-[#0F171C]">
                     {cmpCount}
                   </span>
                 )}

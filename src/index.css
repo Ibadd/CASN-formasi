@@ -6,12 +6,141 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* =========================================================================
+   Corbel UI — Mist & Sage Single Curated Palette (Light + Dark)
+   ========================================================================= */
+:root {
+  /* Light Mode: Calm Mist & Sage */
+  --cb-bg: #E8EEEB;
+  --cb-mesh-a: #C2DDF0;
+  --cb-mesh-b: #C3E3D5;
+  --cb-mesh-c: #EFE7CE;
+
+  --cb-glass: rgba(255, 255, 255, 0.64);
+  --cb-glass-2: rgba(255, 255, 255, 0.80);
+  --cb-glass-3: rgba(255, 255, 255, 0.94);
+  --cb-rim: rgba(255, 255, 255, 0.88);
+  --cb-float: #FBFDFC;
+  --cb-surface: #F4F8F6;
+  --cb-surface-2: rgba(255, 255, 255, 0.62);
+  --cb-well: rgba(22, 36, 45, 0.055);
+  --cb-line: rgba(22, 36, 45, 0.09);
+  --cb-line-2: rgba(22, 36, 45, 0.15);
+
+  --cb-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) inset, 0 22px 46px -30px rgba(24, 52, 68, 0.24);
+  --cb-shadow-lift: 0 1px 2px rgba(22, 36, 45, 0.05), 0 14px 28px -16px rgba(24, 52, 68, 0.24);
+  --cb-shadow-pop: 0 24px 58px -18px rgba(20, 40, 54, 0.28), 0 2px 6px rgba(20, 40, 54, 0.08);
+
+  --cb-text: #16242D;
+  --cb-muted: #4C5E68;
+  --cb-faint: #647681;
+
+  --cb-primary: #276484;
+  --cb-primary-2: #8DC2DF;
+  --cb-primary-ink: #1A4C66;
+  --cb-primary-soft: #D9EAF3;
+  --cb-pill: #16242D;
+  --cb-on-pill: #F4F8F7;
+  --cb-ocean: #1D4B65;
+
+  /* Soft Pastel KPI Tiles */
+  --cb-tile-sky: #CDE1F0;
+  --cb-tile-sage: #C7E3D6;
+  --cb-tile-linen: #EFE7CB;
+  --cb-tile-seafoam: #CBE3E4;
+  --cb-tile-slate: #DCE5E9;
+  --cb-tile-rim: rgba(255, 255, 255, 0.58);
+
+  /* Soft Semantic Colors */
+  --cb-up: #1E6D56;
+  --cb-up-soft: #D7EFE5;
+  --cb-warn: #825914;
+  --cb-warn-soft: #F4E9D2;
+  --cb-down: #A84230;
+  --cb-down-soft: #F6E0DA;
+  --cb-info: #235F80;
+  --cb-info-soft: #D9EAF3;
+  --cb-mix: #4A4E82;
+  --cb-mix-soft: #E3E5F2;
+
+  /* Chart Series */
+  --cb-c1: #276484;
+  --cb-c2: #1E6D56;
+  --cb-c3: #9C6F21;
+  --cb-c4: #A84230;
+  --cb-c5: #4A4E82;
+}
+
+html.dark {
+  /* Dark Mode: Midnight Slate-Forest */
+  --cb-bg: #0D1317;
+  --cb-mesh-a: rgba(70, 138, 185, 0.22);
+  --cb-mesh-b: rgba(60, 152, 126, 0.18);
+  --cb-mesh-c: rgba(186, 168, 108, 0.10);
+
+  --cb-glass: rgba(255, 255, 255, 0.052);
+  --cb-glass-2: rgba(255, 255, 255, 0.085);
+  --cb-glass-3: #1E2A32;
+  --cb-rim: rgba(255, 255, 255, 0.085);
+  --cb-float: #162027;
+  --cb-surface: #131C22;
+  --cb-surface-2: rgba(255, 255, 255, 0.06);
+  --cb-well: rgba(255, 255, 255, 0.065);
+  --cb-line: rgba(255, 255, 255, 0.09);
+  --cb-line-2: rgba(255, 255, 255, 0.16);
+
+  --cb-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 48px -30px rgba(0, 0, 0, 0.72);
+  --cb-shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 32px -16px rgba(0, 0, 0, 0.76);
+  --cb-shadow-pop: 0 24px 60px -18px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  --cb-text: #E9EFF1;
+  --cb-muted: #A3B2BA;
+  --cb-faint: #84959E;
+
+  --cb-primary: #7EB8DC;
+  --cb-primary-2: #A8D4EE;
+  --cb-primary-ink: #A8D4EE;
+  --cb-primary-soft: rgba(126, 184, 220, 0.15);
+  --cb-pill: #E9EFF1;
+  --cb-on-pill: #0F171C;
+  --cb-ocean: #204F6B;
+
+  /* Dark Tinted Glass KPI Tiles */
+  --cb-tile-sky: rgba(126, 184, 220, 0.11);
+  --cb-tile-sage: rgba(111, 209, 174, 0.11);
+  --cb-tile-linen: rgba(230, 190, 104, 0.10);
+  --cb-tile-seafoam: rgba(110, 196, 200, 0.11);
+  --cb-tile-slate: rgba(163, 178, 186, 0.09);
+  --cb-tile-rim: rgba(255, 255, 255, 0.10);
+
+  /* Soft Semantic Colors (Dark) */
+  --cb-up: #6FD1AE;
+  --cb-up-soft: rgba(111, 209, 174, 0.14);
+  --cb-warn: #E6BE68;
+  --cb-warn-soft: rgba(230, 190, 104, 0.14);
+  --cb-down: #ED9480;
+  --cb-down-soft: rgba(237, 148, 128, 0.14);
+  --cb-info: #8AC4E6;
+  --cb-info-soft: rgba(126, 184, 220, 0.15);
+  --cb-mix: #B4B8EC;
+  --cb-mix-soft: rgba(164, 168, 232, 0.15);
+
+  --cb-c1: #7EB8DC;
+  --cb-c2: #6FD1AE;
+  --cb-c3: #E6BE68;
+  --cb-c4: #ED9480;
+  --cb-c5: #B4B8EC;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     color-scheme: light;
+    background-color: var(--cb-bg);
+    color: var(--cb-text);
+    font-variant-numeric: tabular-nums;
   }
 
   html.dark {
@@ -20,16 +149,281 @@
 
   body {
     overflow-x: clip;
+    background-color: var(--cb-bg);
+    color: var(--cb-text);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--cb-primary-soft);
+    color: var(--cb-primary-ink);
   }
 
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--cb-primary);
     outline-offset: 2px;
   }
+}
 
-  .dark :focus-visible {
-    outline-color: #60a5fa;
+/* =========================================================================
+   Corbel Surface & Control Primitives
+   ========================================================================= */
+@layer components {
+  .cb-pane {
+    position: relative;
+    min-width: 0;
+    border-radius: 22px;
+    background: var(--cb-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 0 0 1px var(--cb-rim), var(--cb-shadow);
   }
+
+  .cb-subcard {
+    min-width: 0;
+    border-radius: 16px;
+    background: var(--cb-glass-2);
+    box-shadow: inset 0 0 0 1px var(--cb-line);
+  }
+
+  .cb-float {
+    background: var(--cb-float);
+    box-shadow: var(--cb-shadow-pop), inset 0 0 0 1px var(--cb-line);
+  }
+
+  .cb-well {
+    background: var(--cb-well);
+  }
+
+  .cb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--cb-glass-2);
+    color: var(--cb-text);
+    box-shadow: inset 0 0 0 1px var(--cb-line-2);
+    font-weight: 600;
+    font-size: 12.5px;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .cb-btn:hover {
+    background: var(--cb-glass-3);
+  }
+  .cb-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .cb-btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--cb-pill);
+    color: var(--cb-on-pill);
+    font-weight: 600;
+    font-size: 12.5px;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, opacity 0.18s ease;
+  }
+  .cb-btn-ink:hover {
+    background: color-mix(in srgb, var(--cb-pill) 85%, var(--cb-primary));
+  }
+
+  .cb-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cb-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .cb-btn-ghost:hover {
+    background: var(--cb-well);
+    color: var(--cb-text);
+  }
+
+  .cb-btn-sm {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .cb-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--cb-glass-2);
+    box-shadow: inset 0 0 0 1px var(--cb-line-2);
+    color: var(--cb-text);
+    font-size: 13px;
+    transition: box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+  .cb-input::placeholder {
+    color: var(--cb-faint);
+  }
+  .cb-input:focus {
+    outline: none;
+    background: var(--cb-glass-3);
+    box-shadow: inset 0 0 0 1.5px var(--cb-primary);
+  }
+
+  .cb-row {
+    transition: background-color 0.15s ease;
+  }
+  .cb-row:hover {
+    background: var(--cb-surface-2);
+  }
+
+  /* Corbel Callout Banner (Deep Calm Ocean) */
+  .cb-callout {
+    position: relative;
+    border-radius: 22px;
+    color: #F3F7F8;
+    background:
+      radial-gradient(110% 130% at 100% 0%, color-mix(in srgb, var(--cb-primary-2) 32%, transparent), transparent 58%),
+      linear-gradient(138deg, var(--cb-ocean), color-mix(in srgb, var(--cb-ocean) 62%, #081620));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), var(--cb-shadow);
+  }
+
+  /* Soft Amber Frosted Notice Banner */
+  .cb-notice-amber {
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--cb-warn-soft) 72%, var(--cb-glass-2));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cb-warn) 22%, transparent), var(--cb-shadow);
+    color: var(--cb-text);
+  }
+
+  /* Soft Pastel KPI Tiles (Light) / Tinted Glass Tiles (Dark) */
+  .cb-tile {
+    position: relative;
+    border-radius: 22px;
+    color: var(--cb-text);
+    box-shadow: inset 0 0 0 1px var(--cb-tile-rim), var(--cb-shadow);
+    transition: box-shadow 0.2s ease;
+  }
+  .cb-tile:hover {
+    box-shadow: inset 0 0 0 1px var(--cb-tile-rim), var(--cb-shadow-lift);
+  }
+  .cb-tile-sky {
+    background: var(--cb-tile-sky);
+  }
+  .cb-tile-sage {
+    background: var(--cb-tile-sage);
+  }
+  .cb-tile-linen {
+    background: var(--cb-tile-linen);
+  }
+  .cb-tile-seafoam {
+    background: var(--cb-tile-seafoam);
+  }
+  .cb-tile-slate {
+    background: var(--cb-tile-slate);
+  }
+  html.dark .cb-tile {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  html.dark .cb-tile-sky {
+    box-shadow: inset 0 0 0 1px rgba(126, 184, 220, 0.24), var(--cb-shadow);
+  }
+  html.dark .cb-tile-sage {
+    box-shadow: inset 0 0 0 1px rgba(111, 209, 174, 0.22), var(--cb-shadow);
+  }
+  html.dark .cb-tile-linen {
+    box-shadow: inset 0 0 0 1px rgba(230, 190, 104, 0.22), var(--cb-shadow);
+  }
+  html.dark .cb-tile-seafoam {
+    box-shadow: inset 0 0 0 1px rgba(110, 196, 200, 0.22), var(--cb-shadow);
+  }
+  html.dark .cb-tile-slate {
+    box-shadow: inset 0 0 0 1px rgba(163, 178, 186, 0.20), var(--cb-shadow);
+  }
+
+  /* Ambient Mesh Backdrop */
+  .cb-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .cb-mesh i {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    filter: blur(64px);
+    opacity: 0.9;
+  }
+  .cb-mesh i:nth-child(1) {
+    width: 58vmax;
+    height: 58vmax;
+    left: -18vmax;
+    top: -22vmax;
+    background: radial-gradient(closest-side, var(--cb-mesh-a), transparent);
+    animation: cb-drift-a 28s ease-in-out infinite alternate;
+  }
+  .cb-mesh i:nth-child(2) {
+    width: 66vmax;
+    height: 66vmax;
+    right: -22vmax;
+    bottom: -28vmax;
+    background: radial-gradient(closest-side, var(--cb-mesh-b), transparent);
+    animation: cb-drift-b 34s ease-in-out infinite alternate;
+  }
+  .cb-mesh i:nth-child(3) {
+    width: 44vmax;
+    height: 44vmax;
+    right: 6vmax;
+    top: -14vmax;
+    background: radial-gradient(closest-side, var(--cb-mesh-c), transparent);
+    animation: cb-drift-c 24s ease-in-out infinite alternate;
+  }
+
+  @keyframes cb-drift-a {
+    to {
+      transform: translate3d(7vmax, 5vmax, 0) scale(1.06);
+    }
+  }
+  @keyframes cb-drift-b {
+    to {
+      transform: translate3d(-6vmax, -4vmax, 0) scale(1.08);
+    }
+  }
+  @keyframes cb-drift-c {
+    to {
+      transform: translate3d(-5vmax, 6vmax, 0) scale(0.94);
+    }
+  }
+}
+
+/* View Transitions API circular reveal override */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Safe area padding for mobile bottom navigation and toasts */
@@ -38,7 +432,7 @@
 }
 
 .bottom-safe {
-  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 4.5rem));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 4.75rem));
 }
 
 @media (min-width: 1024px) {
@@ -47,7 +441,7 @@
   }
 }
 
-/* Custom subtle scrollbars */
+/* Subtle Corbel scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -56,21 +450,18 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--cb-line-2);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: #334155;
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--cb-faint);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .cb-mesh i {
+    animation: none;
   }
 }
